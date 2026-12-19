@@ -78,3 +78,4 @@ Each of the five departments also registers its own camera presets in `src/labs/
 - `/app/manifest.ts` - Web App Manifest metadata (`#09111d` theme & background), served live at `/manifest.webmanifest`.
 - `/app/robots.ts` and `/app/sitemap.ts` - Crawler rules and route inventory pointing at the production alias.
 - GitHub social preview: not uploaded yet. Download the `/opengraph-image` PNG from the live site and upload it under Settings > General > Social preview (manual step, no API).
+- `docs/screenshots/` holds the committed README gallery: `01-overview.jpg`, `02-wave.jpg`, `03-polarization.jpg`, `04-photonics.jpg`, `05-imaging.jpg`. Captured from the production alias with headless Chrome over CDP (software WebGL), JPEG quality 88, 140-185 KB each. A mobile capture was dropped because the 390 px header clips its nav labels.
