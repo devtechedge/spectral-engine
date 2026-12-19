@@ -1,42 +1,63 @@
-# Open Source Readiness Hub — Spectral Engine
+# Open Source Readiness Hub - Spectral Engine
 
 Everything contributors, reviewers, and maintainers need to collaborate safely on `github.com/devtechedge/spectral-engine`.
 
+Live demo: https://spectral-engine-chi.vercel.app. Code line: `v2.0.0` (The Grand Optical Laboratory). Latest GitHub release: `v1.0.0`.
+
 ---
+
+## Project Status
+
+- **CI:** GitHub Actions, Node 22 + Bun, running `lint`, `typecheck`, `test`, and `build` on every push and pull request to `main`. Verified success on `main` HEAD (`3871bdf`), 20 Dec 2026.
+- **Deployment:** Vercel team `devtechedge1`, project `spectral-engine`, git-linked to `main`, production alias READY, no Vercel Authentication wall.
+- **Metadata:** About description 339 characters, homepage set to the production alias, 11 topics. The About text still describes the v1 feature set and needs a v2 rewrite (340 character cap).
+- **Release gap:** `CHANGELOG.md` declares `2.0.0` but no `v2.0.0` tag or GitHub release exists, and `package.json` still says `0.1.0`.
+- **Runtime dependencies:** none beyond the app itself. No API keys, database, or backend service is required to run or deploy it.
 
 ## Governance & Community Files
 
-- **[`LICENSE`](../LICENSE)** — MIT License (`Copyright (c) 2026 devtechedge`).
-- **[`CONTRIBUTING.md`](../CONTRIBUTING.md)** — Local setup, branch naming, PR checks, and coding conventions.
-- **[`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md)** — Contributor Covenant v2.1 summary and enforcement expectations.
-- **[`SECURITY.md`](../SECURITY.md)** — Responsible disclosure process and security posture.
-- **[`CHANGELOG.md`](../CHANGELOG.md)** — Release history (`v1.0.0`).
-- **[`.github/workflows/ci.yml`](../.github/workflows/ci.yml)** — Automated CI (`lint`, `typecheck`, `test`, `build`).
-- **[`.github/pull_request_template.md`](../.github/pull_request_template.md)** — Reviewer & QA checklist.
-- **[`.github/dependabot.yml`](../.github/dependabot.yml)** — Weekly npm and GitHub Actions updates.
+- **[`LICENSE`](../LICENSE)** - MIT License (`Copyright (c) 2026 devtechedge`).
+- **[`CONTRIBUTING.md`](../CONTRIBUTING.md)** - Local setup, branch naming, PR checks, and coding conventions.
+- **[`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md)** - Contributor Covenant v2.1 summary and enforcement expectations.
+- **[`SECURITY.md`](../SECURITY.md)** - Responsible disclosure process and security posture.
+- **[`CHANGELOG.md`](../CHANGELOG.md)** - Release history (`2.0.0`, `1.0.0`).
+- **[`docs/DEPLOYMENT.md`](../docs/DEPLOYMENT.md)** - Vercel project, environment variables, and deployment notes.
+- **[`docs/OVERDRIVE_PLAN.md`](../docs/OVERDRIVE_PLAN.md)** - Architecture of the v2 expansion.
+- **[`.github/workflows/ci.yml`](../.github/workflows/ci.yml)** - Automated CI (`lint`, `typecheck`, `test`, `build`).
+- **[`.github/pull_request_template.md`](../.github/pull_request_template.md)** - Reviewer and QA checklist.
+- **[`.github/dependabot.yml`](../.github/dependabot.yml)** - Weekly bun and GitHub Actions updates. The npm ecosystem fails against `bun.lock`, so the bun ecosystem is required.
+- **[`vercel.json`](../vercel.json)** - Build configuration and security headers (`bunVersion: "1.x"`).
 
 ## Architecture Entry Points for Contributors
 
 | Area | Path | Notes |
 | --- | --- | --- |
-| Optics Engine | `src/optics/` | Zero Three.js dependencies; pure TypeScript vector math |
-| Unit Tests | `src/tests/optics.test.ts` | Fast `node:test` suite (16 passing tests) |
+| Geometric Optics | `src/optics/` (`types.ts`, `math.ts`, `tracer.ts`) | Zero Three.js dependencies; pure TypeScript vector math |
+| Material Database | `src/optics/core/materials.ts` | 10 materials, Sellmeier/Cauchy, Abbe, Brewster, critical angle |
+| Optical Graph | `src/optics/core/components.ts` | Branching tracer for mirrors, splitters, glass, lenses, detectors |
+| Wave Optics | `src/optics/wave/diffraction.ts` | Single/double/N-slit, Fraunhofer and Fresnel approximation |
+| Polarization | `src/optics/polarization/jones.ts` | Jones calculus, Stokes, Malus, Fresnel, wave plates |
+| Photonics | `src/optics/photonics/photonics.ts` | Michelson, Mach-Zehnder, fibre, laser resonator |
+| Imaging | `src/optics/imaging/imaging.ts` | Telescope, microscope, 128-channel spectrometer |
+| Unit Tests | `src/tests/optics.test.ts`, `src/tests/grandLab.test.ts` | Fast `node:test` suites (23 passing) |
 | Shareable URLs | `src/utils/shareState.ts` | Strict allowlisting, finite checks, and physical clamping |
-| 3D Scene & Materials | `src/scene/` | Procedural CanvasTextures, PBR materials, pooled rays |
+| 3D Scene & Departments | `src/scene/`, `src/scene/departments/` | Procedural textures, PBR materials, pooled rays, station builders |
 | Shaders | `src/shaders/opticalShaders.ts` | GLSL volumetric shafts and animated caustic decal |
-| UI & Controls | `src/components/LabHUD.tsx` | Accessible dock, keyboard shortcuts, live region |
+| UI & Controls | `src/components/LabHUD.tsx`, `GrandDrawers.tsx` | Accessible dock, experiment catalogue, notebook, charts |
 
 ## Good First Issues (Ready to Label on GitHub)
 
-1. **Prune unused starter dependencies** — Remove unused scaffold packages (`@google/genai`, `@hookform/resolvers`, `motion`, `firebase-tools`) and regenerate `bun.lock` in a dedicated PR.
-2. **Add `SF2` and `LaK9` Schott glass presets** — Extend `OPTICAL_GLASS_PRESETS` in `src/optics/types.ts` with published Cauchy constants and add ordering assertions in `src/tests/optics.test.ts`.
-3. **Export 2D optical bench SVG diagram** — Render the active `SimulationResult.segments` array to a crisp downloadable top-down SVG blueprint.
-4. **Add keyboard stepper shortcuts for selected instrument** — Allow ArrowLeft/ArrowRight to nudge the currently selected prism, mirror, or lens smoothly.
-5. **Add `en`/`metric` vs `imperial` ruler display toggle** — Convert readout units in `LabHUD.tsx` without changing underlying SI meters in `src/optics/`.
-6. **Add end-to-end Playwright CI job** — Capture desktop and mobile screenshots plus console assertions on every PR.
+1. **Prune unused starter dependencies** - `@google/genai`, `@hookform/resolvers`, `motion`, and `firebase-tools` are in `package.json` but never imported in `src/`. Remove them and regenerate `bun.lock` in a dedicated PR.
+2. **Remove the AI Studio revision dump** - `public/assets/aistudio/spectral-revise_89fea4cf.txt` is a 1,555-line prompt dump shipped as a public asset. Delete it and the folder if nothing references it.
+3. **Cut the `v2.0.0` release** - `CHANGELOG.md` already has the entry; create the tag and GitHub release, and bump `package.json` from `0.1.0` to `2.0.0`.
+4. **Rewrite the GitHub About for v2** - Keep it within 330-340 characters and describe the five departments, not the v1 feature set.
+5. **Add `SF2` and `LaK9` Schott glass presets** - Extend the material database with published coefficients and add ordering assertions.
+6. **Export a 2D optical bench SVG diagram** - Render the active simulation segments to a downloadable top-down blueprint.
+7. **Add an end-to-end Playwright CI job** - Capture desktop and mobile screenshots plus console assertions on every PR. None exists yet.
+8. **Upload repository screenshots and social preview** - Capture the documented views into `docs/screenshots/` and set the GitHub social preview from the live `/opengraph-image` PNG.
 
 ## Non-Goals (Scope Guardrails)
 
-- No backend database, user accounts, or API key requirements — Spectral Engine intentionally stays zero-secret and static-first.
+- No backend database, user accounts, or API key requirements - Spectral Engine intentionally stays zero-secret and static-first.
 - No heavy external GLTF/HDRI downloads that slow initial load or introduce third-party CDN failures.
 - Not a full wave-optics FDTD/diffraction solver; geometric ray optics remains the documented core model.
