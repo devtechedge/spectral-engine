@@ -18,8 +18,6 @@ export default function nextConfig(phase: string): NextConfig {
     typescript: {
       ignoreBuildErrors: false,
     },
-    ...(process.env.VERCEL ? {} : { output: 'standalone' as const }),
-    transpilePackages: ['motion'],
     async headers() {
       return [
         {
