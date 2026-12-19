@@ -1,11 +1,74 @@
-<div align="center">
+# Spectral Engine
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Interactive 3D Art Deco optical laboratory exploring reflection, Snell's law refraction, Cauchy dispersion, thin-lens convergence, and multi-mirror beam routing.
 
-  <h1>Built with AI Studio</h2>
+Created for `github.com/devtechedge`.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Overview
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+Spectral Engine models an 18 × 14 × 8 m 1930s Art Deco scientific gallery anchored by a monumental suspended brass-gimbal dispersion prism, a collimated white-light source, movable converging/diverging lenses on a precision optical rail, articulated plane mirrors, a curved concave mirror, and three calibrated projection screens.
 
-</div>
+All light paths are calculated in real time using a pure TypeScript 3D geometric-optics ray tracer rather than pre-baked animations.
+
+## Modes & Guided Experiments
+
+- **Explore:** Freely inspect the laboratory, switch between five camera presets, select instruments in 3D, change optical glass presets, and toggle individual spectral wavelengths (680 nm – 410 nm).
+- **Experiments:**
+  - **A — Split the Light:** Rotate the central prism until a clearly separated spectrum illuminates Screen I without total internal reflection.
+  - **B — Find the Focus:** Move the converging lens and Screen II along the optical rail until the focal spot converges according to `1/f = 1/dₒ + 1/dᵢ`.
+  - **C — Guide the Beam:** Orient Mirror A and Mirror B so the beam threads sequentially through Aperture 1 and Aperture 2 onto the bullseye target on Screen III.
+- **Free Lab:** Adjust source aperture, beam intensity, prism rotation, optical glass presets, lens type/focal length, mirrors, and active wavelength bands without prescribed objectives.
+
+## Controls & Keyboard Shortcuts
+
+- **Orbit / Zoom / Pan:** Drag, scroll, or right-drag in the 3D viewport.
+- **Select Instrument:** Click directly on any optical instrument or choose it from the bottom dock.
+- **`1` – `5`:** Switch camera presets (Overview, Apparatus, Workbench, Ray Path, Free View).
+- **`H`:** Collapse or expand the control dock.
+- **`R`:** Reset the current mode or experiment.
+
+## Architecture
+
+- `src/optics/` — Independent pure TypeScript geometric-optics engine (vector math, Snell's law refraction, total internal reflection, Cauchy dispersion, thin-lens equation, prism minimum deviation, ray tracer).
+- `src/scene/` — Procedural CanvasTextures, PBR/physical glass material library, Art Deco gallery architecture, multi-part instrument builders, and pooled volumetric ray renderer.
+- `src/shaders/` — Custom GLSL volumetric light shaft and caustic projection shaders.
+- `src/cameras/` — Five curated camera presets with smooth damped transitions.
+- `src/state/` — Zustand store synchronously updating simulation state.
+- `src/components/` — Three.js viewport wrapper, Art Deco HUD, error boundary, and WebGL2 fallback.
+- `src/tests/` — Node unit tests covering dispersion, reflection, refraction, TIR, thin-lens math, and experiment completion logic.
+
+## Development & Verification
+
+```bash
+npm install
+npm run dev
+```
+
+Run optical mathematics unit tests:
+
+```bash
+npx --yes tsx --test src/tests/optics.test.ts
+```
+
+Lint and production build:
+
+```bash
+npm run lint
+npm run build
+```
+
+## Optical Glass Presets (Cauchy Model)
+
+`n(λ_μm) = A + B / λ_μm²`
+
+- **Crown Glass (N-BK7):** `A = 1.5046`, `B = 0.00420` (Abbe `Vd ≈ 64.2`)
+- **Dense Flint (N-SF11):** `A = 1.7280`, `B = 0.01342` (Abbe `Vd ≈ 25.8`)
+- **Fused Silica (SiO₂):** `A = 1.4492`, `B = 0.00354` (Abbe `Vd ≈ 67.8`)
+- **Optical Diamond (C-Ref):** `A = 2.3820`, `B = 0.01290` (Abbe `Vd ≈ 55.3`)
+
+## Honest Limitations
+
+- This is an interactive **geometric-optics** simulation rather than a full wave-optics diffraction solver or spectral path tracer.
+- Volumetric skylight shafts, dust particles, and beneath-prism caustic rings are stylized real-time approximations for clarity and interactive frame rates.
+- On software WebGL renderers (headless Chromium / no-GPU environments), physical transmission, shadows, and bloom post-processing automatically fall back to lightweight single-pass glass rendering while preserving identical scene geometry, materials, and optical math.
+- All textures, geometries, and optional Web Audio interaction sounds are 100% procedurally generated locally with zero external runtime asset requests.
