@@ -18,6 +18,7 @@ All light paths are calculated in real time using a pure TypeScript 3D geometric
   - **B — Find the Focus:** Move the converging lens and Screen II along the optical rail until the focal spot converges according to `1/f = 1/dₒ + 1/dᵢ`.
   - **C — Guide the Beam:** Orient Mirror A and Mirror B so the beam threads sequentially through Aperture 1 and Aperture 2 onto the bullseye target on Screen III.
 - **Free Lab:** Adjust source aperture, beam intensity, prism rotation, optical glass presets, lens type/focal length, mirrors, and active wavelength bands without prescribed objectives.
+- **Shareable Permalinks:** Click **Share** in the control dock to copy a validated URL encoding the current mode, experiment, glass preset, angles, lens rail state, and active wavelengths (e.g. `/?mode=experiments&exp=C&mA=-135&mB=45`).
 
 ## Controls & Keyboard Shortcuts
 
@@ -26,6 +27,7 @@ All light paths are calculated in real time using a pure TypeScript 3D geometric
 - **`1` – `5`:** Switch camera presets (Overview, Apparatus, Workbench, Ray Path, Free View).
 - **`H`:** Collapse or expand the control dock.
 - **`R`:** Reset the current mode or experiment.
+- **`Escape`:** Close the Physics reference panel.
 
 ## Architecture
 
@@ -34,28 +36,34 @@ All light paths are calculated in real time using a pure TypeScript 3D geometric
 - `src/shaders/` — Custom GLSL volumetric light shaft and caustic projection shaders.
 - `src/cameras/` — Five curated camera presets with smooth damped transitions.
 - `src/state/` — Zustand store synchronously updating simulation state.
+- `src/utils/` — Shareable URL serialization/validation, canonical site URL resolver, and optional Web Audio interaction sounds.
 - `src/components/` — Three.js viewport wrapper, Art Deco HUD, error boundary, and WebGL2 fallback.
-- `src/tests/` — Node unit tests covering dispersion, reflection, refraction, TIR, thin-lens math, and experiment completion logic.
+- `src/tests/` — Node unit tests covering dispersion, reflection, refraction, TIR, thin-lens math, experiment completion logic, edge-case finiteness, and URL permalink validation.
 
 ## Development & Verification
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
-Run optical mathematics unit tests:
+Canonical verification commands (also enforced in `.github/workflows/ci.yml`):
 
 ```bash
-npx --yes tsx --test src/tests/optics.test.ts
+bun run lint
+bun run typecheck
+bun run test
+bun run build
 ```
 
-Lint and production build:
+All commands also work with `npm run <script>`.
 
-```bash
-npm run lint
-npm run build
-```
+## Deployment (Vercel & GitHub)
+
+- **Zero required environment variables:** No API keys, database, or OAuth configuration are needed.
+- **Optional variable:** `NEXT_PUBLIC_SITE_URL` overrides the auto-detected `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL` for OpenGraph, `robots.txt`, and `sitemap.xml`.
+- **Full runbook:** See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) and [`vercel.json`](vercel.json).
+- **Dev/build isolation:** `next.config.ts` routes `next dev` output to `.next-dev` and production builds/servers to `.next`, preventing manifest races if a dev server is active during build.
 
 ## Optical Glass Presets (Cauchy Model)
 
@@ -71,4 +79,9 @@ npm run build
 - This is an interactive **geometric-optics** simulation rather than a full wave-optics diffraction solver or spectral path tracer.
 - Volumetric skylight shafts, dust particles, and beneath-prism caustic rings are stylized real-time approximations for clarity and interactive frame rates.
 - On software WebGL renderers (headless Chromium / no-GPU environments), physical transmission, shadows, and bloom post-processing automatically fall back to lightweight single-pass glass rendering while preserving identical scene geometry, materials, and optical math.
-- All textures, geometries, and optional Web Audio interaction sounds are 100% procedurally generated locally with zero external runtime asset requests.
+- All textures, geometries, social preview images, icons, and optional Web Audio interaction sounds are 100% self-contained with zero external runtime asset requests.
+- Unused starter scaffold packages (`@google/genai`, `@hookform/resolvers`, `motion`, `firebase-tools`) are documented in `docs/DEPLOYMENT.md` for optional future pruning.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).
