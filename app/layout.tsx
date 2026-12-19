@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const siteUrl = getSiteUrl();
-const title = 'Spectral Engine — The Art and Physics of Bending Light';
+const title = 'Spectral Engine - The Art and Physics of Bending Light';
 const description =
   'Interactive 3D Art Deco optical laboratory featuring real-time Snell’s law refraction, Cauchy glass dispersion, thin-lens focusing, and precision mirror routing.';
 

@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Spectral Engine — The Art and Physics of Bending Light';
+export const alt = 'Spectral Engine - The Art and Physics of Bending Light';
 export const size = {
   width: 1200,
   height: 630,
@@ -189,7 +189,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>N-BK7 · N-SF11 · FUSED SILICA · OPTICAL DIAMOND</span>
-          <span>680 nm — 410 nm</span>
+          <span>680 nm - 410 nm</span>
         </div>
       </div>
     ),
