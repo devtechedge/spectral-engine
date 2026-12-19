@@ -4,6 +4,18 @@ Interactive 3D Art Deco optical laboratory spanning five research departments, t
 
 Created for `github.com/devtechedge`.
 
+## Screenshots
+
+Live at [spectral-engine-chi.vercel.app](https://spectral-engine-chi.vercel.app).
+
+![Geometric Optics gallery with the Dense Flint dispersion fan](docs/screenshots/01-overview.jpg)
+
+| Wave Optics | Polarization |
+| --- | --- |
+| ![Double-slit diffraction profile](docs/screenshots/02-wave.jpg) | ![Jones calculus with a quarter-wave plate](docs/screenshots/03-polarization.jpg) |
+| **Photonics & Interferometry** | **Imaging & Spectroscopy** |
+| ![Michelson interferometer fringes](docs/screenshots/04-photonics.jpg) | ![128-channel spectrometer](docs/screenshots/05-imaging.jpg) |
+
 ## Five Research Departments
 
 - **Dept. A · Geometric Optics Gallery:** Snell's law refraction, Cauchy/Sellmeier dispersion, total internal reflection, thin-lens imaging, multi-mirror routing, and branching beam-splitter optical graphs (`traceOpticalGraph`).
