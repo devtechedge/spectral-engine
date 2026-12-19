@@ -1,6 +1,0 @@
-{
-  "name": "Spectral Engine",
-  "description": "Interactive 3D Art Deco optical laboratory exploring reflection, Snell's law refraction, Cauchy dispersion, thin-lens convergence, and precision mirror routing.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
