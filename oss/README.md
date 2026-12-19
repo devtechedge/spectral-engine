@@ -8,11 +8,12 @@ Live demo: https://spectral-engine-chi.vercel.app. Code line: `v2.0.0` (The Gran
 
 ## Project Status
 
-- **CI:** GitHub Actions, Node 22 + Bun, running `lint`, `typecheck`, `test`, and `build` on every push and pull request to `main`. Verified success on `main` HEAD (`3871bdf`), 20 Dec 2026.
+- **CI:** GitHub Actions, Node 22 + Bun, running `lint`, `typecheck`, `test`, and `build` on every push and pull request to `main`. Two recent breakages were fixed on 20 Dec 2026: TypeScript 7.0.2 broke lint and was pinned back to 5.9.3, and `bun.lock` had drifted from `package.json`. Check `gh run list` for the current status instead of trusting a badge.
 - **Deployment:** Vercel team `devtechedge1`, project `spectral-engine`, git-linked to `main`, production alias READY, no Vercel Authentication wall.
 - **Metadata:** About description 339 characters, homepage set to the production alias, 11 topics. The About text still describes the v1 feature set and needs a v2 rewrite (340 character cap).
 - **Release gap:** `CHANGELOG.md` declares `2.0.0` but no `v2.0.0` tag or GitHub release exists, and `package.json` still says `0.1.0`.
 - **Runtime dependencies:** none beyond the app itself. No API keys, database, or backend service is required to run or deploy it.
+- **History:** 74 commits. The bulk-import history was rebuilt into granular commits on 20 Dec 2026, with the final tree verified unchanged.
 
 ## Governance & Community Files
 
@@ -54,7 +55,8 @@ Live demo: https://spectral-engine-chi.vercel.app. Code line: `v2.0.0` (The Gran
 5. **Add `SF2` and `LaK9` Schott glass presets** - Extend the material database with published coefficients and add ordering assertions.
 6. **Export a 2D optical bench SVG diagram** - Render the active simulation segments to a downloadable top-down blueprint.
 7. **Add an end-to-end Playwright CI job** - Capture desktop and mobile screenshots plus console assertions on every PR. None exists yet.
-8. **Upload repository screenshots and social preview** - Capture the documented views into `docs/screenshots/` and set the GitHub social preview from the live `/opengraph-image` PNG.
+8. **Upload the social preview** - Screenshots already live in `docs/screenshots/`. Download the live `/opengraph-image` PNG and set it as the GitHub social preview (manual, no API).
+9. **Fix the mobile header overflow** - At 390 px the department nav clips its labels.
 
 ## Non-Goals (Scope Guardrails)
 
