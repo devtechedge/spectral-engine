@@ -60,6 +60,8 @@ Live: https://spectral-engine-chi.vercel.app. Current product line: `v2.0.0` (Gr
 - **Vercel build settings:** `vercel.json` pins `bunVersion: "1.x"`. `next.config.ts` does not set `output: 'standalone'`; do not add it on Vercel.
 - **Dependabot:** `.github/dependabot.yml` uses `package-ecosystem: "bun"` plus `github-actions`. The `npm` ecosystem fails on `bun.lock` with `misconfigured_tooling`.
 - **CI:** `.github/workflows/ci.yml` runs on Node 22 + Bun on every push and PR to `main`: `bun install --frozen-lockfile`, then lint, typecheck, test, and production build.
+- **Lockfile discipline:** after any `package.json` dependency change, run `bun install --lockfile-only` and commit `bun.lock` in the same commit. CI installs with `--frozen-lockfile` and dies with `error: lockfile had changes, but lockfile is frozen` otherwise.
+- **TypeScript pin:** stay on `5.9.x`. TypeScript 7 makes `typescript-eslint` abort with `typescript-eslint does not support TS 7.0`, which fails lint before any code runs.
 
 ## 6. Canonical Verification Commands
 
