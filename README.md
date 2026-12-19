@@ -82,6 +82,17 @@ All commands also work with `npm run <script>`.
 - All textures, geometries, social preview images, icons, and optional Web Audio interaction sounds are 100% self-contained with zero external runtime asset requests.
 - Unused starter scaffold packages (`@google/genai`, `@hookform/resolvers`, `motion`, `firebase-tools`) are documented in `docs/DEPLOYMENT.md` for optional future pruning.
 
+## Project Knowledge Base & OSS
+
+- [`dev-memory/`](dev-memory/README.md) — Architecture invariants, sign conventions, rendering trade-offs, and debugging memory.
+- [`curator/`](curator/README.md) — Visual, material, texture, camera, and scientific preset catalog.
+- [`journey/`](journey/README.md) — Chronological engineering log from prototype through v1.0.0 hardening.
+- [`learn/`](learn/README.md) — Interactive physics & graphics guide with deep links into the lab.
+- [`oss/`](oss/README.md) — Open-source readiness hub, contributor entry points, and good first issues.
+- [`refine/`](refine/README.md) — Completed v1.0.0 polish ledger and next-tier roadmap.
+- [`github-repo-presentation/`](github-repo-presentation/README.md) — Repo metadata, badges, executive summary, screenshot checklist, and release copy.
+- Governance: [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) · [`SECURITY.md`](SECURITY.md) · [`CHANGELOG.md`](CHANGELOG.md)
+
 ## License
 
 MIT — see [`LICENSE`](LICENSE).
