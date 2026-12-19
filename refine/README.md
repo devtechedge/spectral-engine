@@ -34,6 +34,9 @@ Live: https://spectral-engine-chi.vercel.app. Code line: `v2.0.0`.
 - [x] Published the repo, created the git-linked Vercel project, verified the production alias, set the About/homepage/topics, and released `v1.0.0`.
 - [x] Switched Dependabot to the bun ecosystem and rewrote the README to a first-visual layout.
 - [x] Refreshed the seven knowledge base folders against the deployed state.
+- [x] Captured five department screenshots from the live alias into `docs/screenshots/` (JPEG, 140-185 KB each) and wired them into the README.
+- [x] Rebuilt the thin history into 74 granular commits (final tree verified identical) and moved tag `v1.0.0` to its equivalent commit.
+- [x] Pinned TypeScript back to 5.9.3 after the 7.0.2 bump broke lint, and re-synced `bun.lock` with `package.json`.
 
 ## Next-Tier Refinement Backlog
 
@@ -41,11 +44,11 @@ Live: https://spectral-engine-chi.vercel.app. Code line: `v2.0.0`.
 | --- | --- | --- | --- |
 | P1 | Cut the `v2.0.0` GitHub release and tag; bump `package.json` from `0.1.0` | CHANGELOG and package metadata currently disagree | S |
 | P1 | Rewrite the GitHub About for v2 (330-340 chars, five departments) | First visual still describes v1 | S |
-| P1 | Upload screenshots to `docs/screenshots/` and set the social preview | No imagery on the first visual yet | S |
+| P1 | Upload the social preview from the live `/opengraph-image` PNG | Screenshots exist but the share card does not | S |
+| P1 | Fix the mobile header nav clipping at 390 px | The mobile capture was dropped because it looks broken | S |
 | P1 | Prune unused scaffold deps (`@google/genai`, `@hookform/resolvers`, `motion`, `firebase-tools`) | Smaller installs and faster CI | S |
 | P1 | Delete the AI Studio prompt dump in `public/assets/aistudio/` | Ships 1,555 lines of internal prompt text publicly | S |
 | P1 | Add an automated Playwright screenshot job in GitHub Actions | Prevents visual/framing regressions | M |
-| P1 | Review Dependabot #5 (TypeScript 7) and #6 (`@hookform/resolvers` 7); one has a red CI run | Keeps dependencies current without breaking the build | S |
 | P2 | Downloadable 2D SVG optical schematic export | Useful for educators and physics notes | M |
 | P2 | Interactive 3D gizmo / touch drag for mirror rotation and lens rail | Tactile manipulation on tablets | L |
 | P2 | Add more Schott optical glasses (`SF2`, `LaK9`, `Sapphire`) | Richer dispersion comparison | S |
