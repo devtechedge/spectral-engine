@@ -48,7 +48,10 @@ Live: https://spectral-engine-chi.vercel.app. Current product line: `v2.0.0`.
 - Planning document: `docs/OVERDRIVE_PLAN.md`.
 
 ## Current State (20 Dec 2026)
-- Public, deployed, CI green on `main` (`3871bdf`), 23/23 tests passing locally.
+- Public, deployed, 74 commits on `main`, 23/23 tests passing locally.
+- History rebuilt on 20 Dec 2026: the thin bulk-import history was replayed into granular commits (merges linearized, the four mega-commits split), with the final tree verified identical to the previous `main`. Tag `v1.0.0` was moved to its equivalent commit and `main` was force-pushed.
+- Screenshots added: five department captures in `docs/screenshots/`, wired into the README.
 - Open inconsistency: the code is `v2.0.0` in the CHANGELOG but no `v2.0.0` GitHub release or tag exists (latest release is `v1.0.0`), `package.json` still says `0.1.0`, and the GitHub About description still describes the v1 feature set.
-- Still missing: repository screenshots, an uploaded social preview, and pruning of unused scaffold dependencies.
-- Open Dependabot PRs: #5 (TypeScript 7) and #6 (`@hookform/resolvers` 7).
+- Still missing: an uploaded social preview.
+- Known bug: at 390 px the mobile header nav clips its labels.
+- Dependabot PRs were merged on 20 Dec; the TypeScript 7 bump broke lint (`typescript-eslint does not support TS 7.0`) and was pinned back to 5.9.3, and `bun.lock` was re-synced with `package.json` to unblock CI.
