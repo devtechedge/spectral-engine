@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "npx --yes tsx --test src/tests/optics.test.ts",
+    "test": "npx --yes tsx --test src/tests/optics.test.ts src/tests/grandLab.test.ts",
     "clean": "next clean"
   },
   "dependencies": {

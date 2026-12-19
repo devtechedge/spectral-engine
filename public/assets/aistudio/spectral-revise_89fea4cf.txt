@@ -1,0 +1,1555 @@
+SPECTRAL ENGINE — THE GRAND OPTICAL LABORATORY
+
+Gemini Helium · XHigh Reasoning · Full Project Transformation
+
+You are working inside the existing repository:
+
+GitHub: https://github.com/devtechedge/spectral-engine
+Live application: https://spectral-engine-chi.vercel.app
+
+Your task is to transform this project into a substantially more sophisticated, visually extraordinary and scientifically credible interactive 3D optical research laboratory.
+
+The current project is a good prototype. I want the next version to feel like a complete professional optical simulation environment: an interactive scientific instrument, a cinematic 3D research facility, an educational laboratory and an advanced physics sandbox combined.
+
+This is not a request to add a few controls, decorative objects or more sliders. The underlying simulation capabilities, scientific models, apparatus, user experience, visual environment and experiment catalogue must all become substantially deeper.
+
+Think of this as a 10× expansion in functional and scientific complexity, not merely visual complexity.
+
+You have access to the repository. Inspect it, understand its implementation, make architectural decisions, implement the improvements, run the application checks and leave the repository in a working state.
+
+Do not stop after producing a plan. Implement the project.
+
+---
+
+1. Understand the existing project before changing it
+
+Start by inspecting the complete repository, including:
+
+- "README.md"
+- "package.json"
+- "src/optics/math.ts"
+- "src/optics/tracer.ts"
+- "src/optics/types.ts"
+- "src/scene/gallery.ts"
+- "src/scene/instruments.ts"
+- "src/scene/materials.ts"
+- "src/scene/textures.ts"
+- "src/scene/rayRenderer.ts"
+- "src/components/SpectralViewport.tsx"
+- "src/components/LabHUD.tsx"
+- "src/components/SpectralEngineApp.tsx"
+- "src/state/useLabStore.ts"
+- "src/cameras/presets.ts"
+- "src/utils/shareState.ts"
+- "src/tests/optics.test.ts"
+
+Inspect other files as necessary.
+
+Existing implementation
+
+The current project uses:
+
+- Next.js 15 App Router
+- React 19
+- TypeScript
+- Three.js
+- Zustand
+- Tailwind CSS v4
+- Procedural Three.js geometry and CanvasTextures
+- Custom GLSL shaders
+- Bun for package management and scripts
+- Vercel for deployment
+
+It currently has three modes:
+
+1. Explore
+2. Free Lab
+3. Guided Experiments
+
+The guided experiment catalogue contains:
+
+- A — Split the Light: prism dispersion
+- B — Find the Focus: thin-lens image formation
+- C — Guide the Beam: multiple-mirror routing through apertures
+
+The optical simulation currently supports:
+
+- Vector reflection
+- Snell's law
+- Refraction
+- Total internal reflection
+- Cauchy refractive-index dispersion
+- Four existing optical glass presets
+- Seven visible spectral wavelength bands
+- Prism minimum-deviation calculations
+- Thin-lens calculations
+- Plane and concave mirror reflections
+- Ray segments and screen-hit detection
+- Experiment completion checks
+
+The environment is currently one approximately 18 × 14 × 8 metre Art Deco gallery containing a central optical workbench, procedural architecture, brass instruments, glass materials, light shafts and dust particles.
+
+The interface contains a top navigation bar, a collapsible bottom control dock, camera presets, component selection, parameter sliders, a physics information panel, and shareable URL state.
+
+The ray tracer is currently specialised around the existing prism/lens/mirror demonstrations. In particular, the prism intersection model uses an XZ-plane triangular cross-section, while the thin-lens experiment uses a paraxial approximation along the X axis and constructs a representative ray fan.
+
+This distinction matters. Do not mistake the current engine for a complete general-purpose optical CAD or wave-optics simulator.
+
+Preserve the existing working mathematical foundation. Build a more general and extensible simulation system around it.
+
+---
+
+2. The new product vision
+
+Evolve Spectral Engine into:
+
+THE GRAND OPTICAL LABORATORY — an immersive, interactive 3D research facility where users can construct optical systems, manipulate real scientific instruments, observe light propagation, perform experiments, inspect measurements and understand the underlying physics.
+
+The user should feel as though they have entered an extraordinary private optical research institution.
+
+The project must combine four qualities:
+
+1. Scientifically meaningful: Calculations should follow established optical models and equations.
+2. Visually impressive: Light, glass, instruments and the environment should look exceptional.
+3. Highly interactive: Almost every important piece of apparatus should be selectable, adjustable and capable of affecting the simulation.
+4. Educationally rich: Users should be able to investigate why a result occurs, not simply observe a colourful beam.
+
+The laboratory should feel deep enough to support extended exploration.
+
+Do not turn it into a generic science dashboard with an unrelated 3D background. The 3D laboratory itself is the primary product.
+
+---
+
+3. Expand the physical laboratory into multiple research departments
+
+Retain the existing midnight-blue, brass, walnut, porcelain and glass Art Deco identity.
+
+Do not discard the current gallery. Treat it as the foundation of a much larger research facility.
+
+Build at least five distinct laboratory departments.
+
+Department A — Geometric Optics Gallery
+
+Evolve the existing gallery into a complete geometric-optics research area.
+
+Keep and improve the existing:
+
+- Collimated source
+- Prism and gimbal
+- Lens and optical rail
+- Plane mirrors
+- Concave mirror
+- Projection screens
+- Brass optical measurement equipment
+
+Add:
+
+- Adjustable convex and concave lenses
+- Planoconvex and planoconcave lenses
+- Multiple lens combinations
+- Adjustable apertures and iris diaphragms
+- Optical stops
+- Additional mirrors
+- Beam splitters
+- Glass blocks
+- Rectangular transparent media
+- Cylindrical lenses
+- Aspheric lens approximations
+- Optical benches with calibrated measurement markings
+- Additional detector and projection planes
+
+Allow users to construct more complicated optical paths instead of only changing the configuration of one predefined apparatus.
+
+Support multiple optical interactions in sequence.
+
+A beam should be capable of travelling from a source through several optical elements before reaching a detector.
+
+The simulation should identify which optical component each ray encounters.
+
+Department B — Wave Optics Chamber
+
+Create a dedicated, atmospheric room for wave optics.
+
+This is a major new scientific capability.
+
+Include fully interactive:
+
+- Single-slit diffraction apparatus
+- Double-slit interference apparatus
+- Adjustable slit widths
+- Adjustable slit separation
+- Multi-slit arrangements
+- Diffraction gratings
+- Adjustable grating line density
+- Coherent laser sources
+- Incoherent light sources
+- Projection screens
+- Interference measurement surfaces
+
+Required simulations
+
+Single-slit diffraction
+
+Implement the Fraunhofer intensity distribution:
+
+[
+I(\theta)=I_0\left(\frac{\sin\beta}{\beta}\right)^2
+]
+
+where:
+
+[
+\beta=\frac{\pi a\sin\theta}{\lambda}
+]
+
+Here, "a" is slit width and "λ" is wavelength.
+
+Double-slit interference
+
+Implement a physically meaningful interference distribution with the single-slit diffraction envelope:
+
+[
+I(\theta)\propto
+\left(\frac{\sin\beta}{\beta}\right)^2
+\cos^2(\delta)
+]
+
+where:
+
+[
+\delta=\frac{\pi d\sin\theta}{\lambda}
+]
+
+Here, "d" is slit separation.
+
+Diffraction grating
+
+Support multiple slits and grating orders. Show the dependence of diffraction angle on wavelength, grating spacing and diffraction order.
+
+Near-field versus far-field
+
+Introduce an appropriate simplified Fresnel diffraction model alongside the Fraunhofer approximation.
+
+Clearly identify which model is being displayed.
+
+Do not claim to perform full Maxwell-equation wave propagation. Use accurate analytical models and controlled numerical approximations appropriate to an interactive browser application.
+
+Visual requirements
+
+The user must be able to see:
+
+- Wavefronts approaching the slits
+- Wavefronts emerging from apertures
+- Interference regions
+- Bright and dark fringes
+- Diffraction envelopes
+- The resulting intensity distribution on the screen
+
+Add a mode to switch between:
+
+- Animated wavefront visualization
+- Beam/ray representation
+- Two-dimensional intensity heatmap
+- Numerical measurement graph
+
+The screen should visibly change when the user moves the sliders or changes the wavelength.
+
+Department C — Polarization Laboratory
+
+Create another complete interactive department dedicated to polarization.
+
+Add:
+
+- Linearly polarized light source
+- Unpolarized light source
+- Rotatable polarizer
+- Adjustable analyzer
+- Half-wave plate
+- Quarter-wave plate
+- Birefringent crystal
+- Polarization measurement screen
+- Polarization visualizer
+
+Required physics
+
+Implement Jones calculus for fully polarized light.
+
+Implement Stokes parameters and Mueller-matrix operations where needed to represent unpolarized or partially polarized light.
+
+Support:
+
+Malus's law
+
+[
+I=I_0\cos^2\theta
+]
+
+Fresnel polarization effects
+
+Calculate the s-polarized and p-polarized reflection/transmission behaviour at an interface.
+
+Brewster's angle
+
+[
+\tan(\theta_B)=\frac{n_2}{n_1}
+]
+
+Wave plates
+
+Demonstrate how quarter-wave and half-wave plates transform the polarization state.
+
+The interface should allow users to rotate instruments and observe changes in transmitted intensity and polarization.
+
+Make the physics visual and understandable.
+
+Show the electric-field orientation as animated vector glyphs or appropriate field representations.
+
+Support linear, circular and elliptical polarization.
+
+Do not merely rotate a coloured beam to simulate polarization. The numerical polarization state must actually change.
+
+Department D — Photonics and Interferometry Wing
+
+Build a dedicated photonics research area.
+
+Add a functioning conceptual optical-fibre station.
+
+Optical fibre simulation
+
+Include:
+
+- Core material
+- Cladding material
+- Refractive-index difference
+- Fibre diameter
+- Numerical aperture
+- Input coupling angle
+- Fibre length
+- Attenuation
+- Bend radius
+- Output detector
+
+Implement:
+
+[
+NA=\sqrt{n_{\text{core}}^2-n_{\text{cladding}}^2}
+]
+
+For launch from a surrounding medium of index (n_0):
+
+[
+n_0\sin(\theta_{\max})=NA
+]
+
+Show total internal reflection inside the fibre and how launch angle, numerical aperture and fibre geometry affect coupling.
+
+Include a simplified attenuation model and explain its assumptions.
+
+Michelson interferometer
+
+Create a complete 3D Michelson interferometer apparatus containing:
+
+- Coherent source
+- Beam splitter
+- Two adjustable mirrors
+- Two separate optical paths
+- Observation screen
+- Precision micrometer adjustment
+
+Allow the user to move one mirror by microscopic amounts and observe fringe movement.
+
+Calculate phase difference from optical path difference.
+
+For a Michelson arrangement, demonstrate the relationship between mirror displacement and fringe movement:
+
+[
+\Delta \phi = \frac{4\pi\Delta x}{\lambda}
+]
+
+The measured interference pattern must respond to the actual path-length difference.
+
+Expose:
+
+- Optical path length
+- Path difference
+- Phase difference
+- Fringe spacing
+- Fringe contrast
+- Wavelength
+- Coherence assumptions
+
+Mach-Zehnder interferometer
+
+Add a second interferometer experiment with two beam splitters and two optical paths.
+
+Show recombination at the output detectors.
+
+Provide controls for mirror alignment, path length and phase adjustment.
+
+Laser resonator
+
+Add an optional advanced station for a two-mirror laser cavity.
+
+Include mirror separation, mirror curvature, wavelength, longitudinal resonant modes and stability analysis.
+
+Where possible, demonstrate the resonator stability condition through the standard g-parameter formulation:
+
+[
+g_1g_2=
+\left(1-\frac{L}{R_1}\right)
+\left(1-\frac{L}{R_2}\right)
+]
+
+Show stable and unstable regions and the corresponding simplified cavity visualisation.
+
+Do not simulate detailed laser gain dynamics unless a suitable model is implemented.
+
+Department E — Imaging and Spectroscopy Observatory
+
+Create an advanced imaging and measurement area.
+
+Add:
+
+Telescope station
+
+- Objective lens
+- Eyepiece
+- Adjustable focal lengths
+- Object distance
+- Angular magnification
+- Resolution demonstration
+- Ray diagram
+- Image-plane detector
+
+Support the basic angular magnification model and explain its assumptions.
+
+Demonstrate diffraction-limited angular resolution using the Rayleigh criterion:
+
+[
+\theta_{\min}\approx1.22\frac{\lambda}{D}
+]
+
+Microscope station
+
+- Objective
+- Eyepiece
+- Specimen plane
+- Adjustable tube length
+- Magnification
+- Numerical aperture
+- Resolution estimate
+- Image formation visualization
+
+Spectrometer station
+
+Create an interactive spectrometer using a prism or diffraction grating.
+
+Include:
+
+- Input source
+- Collimating optics
+- Dispersive element
+- Detector array
+- Spectrum display
+- Wavelength calibration
+
+Users should be able to change source wavelengths and observe the resulting detector readings.
+
+Provide a reference spectrum and an option to investigate unknown or mixed spectral sources.
+
+Add a measurement table and export capability.
+
+---
+
+4. Upgrade the optical simulation architecture
+
+This is one of the most important parts of the task.
+
+Do not keep expanding a single large, special-case "traceOpticalSystem()" function indefinitely.
+
+Introduce a modular simulation architecture.
+
+The existing engine should become the first supported simulation family, not the architecture that every future laboratory must imitate.
+
+Suggested organisation
+
+You may adapt these paths to the actual project structure:
+
+src/
+  optics/
+    core/
+      types.ts
+      vector.ts
+      interfaces.ts
+      materials.ts
+      ray.ts
+      intersections.ts
+      units.ts
+
+    geometric/
+      rayTracer.ts
+      prism.ts
+      lenses.ts
+      mirrors.ts
+      beamSplitters.ts
+      rayGraph.ts
+      imaging.ts
+
+    wave/
+      complex.ts
+      diffraction.ts
+      interference.ts
+      phase.ts
+      intensity.ts
+      fresnel.ts
+
+    polarization/
+      jones.ts
+      stokes.ts
+      mueller.ts
+      waveplates.ts
+
+    photonics/
+      opticalFiber.ts
+      interferometer.ts
+      resonator.ts
+      coupling.ts
+
+    imaging/
+      telescope.ts
+      microscope.ts
+      aberrations.ts
+      resolution.ts
+
+    spectroscopy/
+      spectrometer.ts
+      detector.ts
+      calibration.ts
+
+  experiments/
+    registry.ts
+    evaluator.ts
+    progress.ts
+    challenges/
+
+  labs/
+    registry.ts
+    geometric/
+    wave/
+    polarization/
+    photonics/
+    imaging/
+
+  scene/
+    gallery.ts
+    materials.ts
+    textures.ts
+    instruments.ts
+    rayRenderer.ts
+    apparatus/
+
+  components/
+    LabHUD.tsx
+    SpectralViewport.tsx
+    ...
+
+Architectural requirements
+
+Separate physics from rendering
+
+Scientific calculations must remain independent of Three.js.
+
+The simulation engine should not require a WebGL context.
+
+Use pure deterministic TypeScript wherever possible for:
+
+- Refractive-index calculations
+- Ray intersection tests
+- Refraction and reflection
+- Interference patterns
+- Diffraction distributions
+- Polarization transformations
+- Optical path calculations
+- Fibre numerical aperture
+- Lens calculations
+- Detector readings
+
+Three.js should visualise the outputs of those calculations.
+
+This separation is essential for scientific testing.
+
+Introduce common optical component interfaces
+
+Create a generic optical-component model.
+
+Each component should have:
+
+- Stable identifier
+- Component type
+- Position
+- Orientation
+- Physical dimensions
+- Material properties
+- Enabled/disabled state
+- Interaction properties
+- Simulation parameters
+
+Sources, mirrors, lenses, prisms, apertures, beam splitters, gratings, polarizers, wave plates and detectors should follow a consistent component model.
+
+Introduce an optical system graph
+
+Allow multiple components to form an optical path.
+
+Conceptually:
+
+Laser Source
+    |
+    v
+Beam Expander
+    |
+    v
+Beam Splitter
+   / \
+  /   \
+Mirror A  Mirror B
+  \       /
+   \     /
+    v   v
+  Detector
+
+The system should support branching, reflection, transmission, absorption and recombination where appropriate.
+
+Do not assume that every optical path is linear.
+
+The graph should be inspectable and should expose which components produced each ray segment or measurement.
+
+Multiple simulation families
+
+Create a clean interface for different simulation models:
+
+- Geometric ray optics
+- Wave optics
+- Polarization optics
+- Interferometry
+- Fibre optics
+- Imaging and lens systems
+- Spectroscopy
+
+A station should use the appropriate simulation family or combine multiple compatible models.
+
+Do not mix wave intensity calculations into a ray tracer merely to save implementation time.
+
+Preserve backward compatibility
+
+The existing three experiments and Explore/Free Lab functionality must continue to work.
+
+Preserve existing public types and helper functions where practical.
+
+Introduce adapters and migration layers instead of performing an unnecessarily destructive rewrite.
+
+---
+
+5. Build a serious optical material library
+
+The existing four glass presets are a good beginning, but the new application needs a more capable material database.
+
+Expand the material library with additional scientifically meaningful optical media.
+
+Include materials such as:
+
+- N-BK7 crown glass
+- N-SF11 dense flint
+- Fused silica
+- Borosilicate glass
+- Optical diamond
+- Sapphire
+- Calcite
+- PMMA acrylic
+- Water
+- Air
+
+Use the appropriate dispersion model for each material.
+
+Support:
+
+1. Cauchy dispersion for suitable simplified cases.
+2. Sellmeier dispersion when valid coefficients are available.
+3. Constant refractive index only for clearly labelled simplified or educational demonstrations.
+
+The standard Sellmeier form is:
+
+[
+n^2(\lambda)=1+\sum_i
+\frac{B_i\lambda^2}{\lambda^2-C_i}
+]
+
+Use wavelength units consistently.
+
+Scientific data requirements
+
+Do not invent material coefficients.
+
+Use verified published coefficients from reputable optical material references.
+
+Every material entry should include:
+
+- Material name
+- Common designation
+- Refractive-index model
+- Coefficients
+- Valid wavelength range
+- Reference wavelength index
+- Abbe number where available
+- Absorption or transmission notes where available
+- Source/provenance reference
+
+Document any approximations.
+
+The UI should display the active material's refractive-index curve across the visible spectrum.
+
+Let the user compare at least two materials graphically.
+
+---
+
+6. Expand the experiment catalogue substantially
+
+The current application has only three guided experiments.
+
+Transform this into a proper interactive optical learning curriculum.
+
+Target at least 16 genuinely playable experiments, organised into four or five scientific tracks.
+
+Suggested catalogue:
+
+Track 1 — Geometric Optics
+
+1. Split the Light — prism dispersion
+2. Total Internal Reflection — critical-angle investigation
+3. Find the Focus — thin-lens imaging
+4. Mirror Maze — multi-mirror routing
+5. Build a Telescope — angular magnification and resolution
+
+Track 2 — Wave Optics
+
+6. The Single Slit — diffraction
+7. Young's Double Slit — interference
+8. The Diffraction Grating — spectral separation
+9. Measure the Wavelength — infer wavelength from fringe spacing
+10. Coherence Experiment — investigate coherence and fringe visibility
+
+Track 3 — Polarization
+
+11. Malus's Law — polarizer and analyzer
+12. Brewster's Angle — reflection and polarization
+13. Quarter-Wave Plate — circular polarization
+14. Birefringence — polarization-dependent propagation
+
+Track 4 — Photonics and Interferometry
+
+15. Build a Michelson Interferometer
+16. Fibre Coupling — numerical aperture and acceptance angle
+17. Mach-Zehnder Interferometer
+18. Optical Resonator — cavity stability and resonant modes
+
+You may reorganise these experiments, but retain at least 16 implemented experiences.
+
+Each experiment must have:
+
+- Scientific learning objective
+- Initial apparatus configuration
+- Interactive controls
+- Explicit measurable goal
+- Numerical completion criteria
+- Live progress feedback
+- Contextual hints
+- Reset option
+- A concise explanation of the physics
+- A results summary
+
+Completion must be determined by actual simulation outputs.
+
+Do not mark an experiment complete simply because the user moved a slider to a preset value.
+
+Allow users to revisit completed experiments.
+
+Add experiment progression and locally persisted records.
+
+---
+
+7. Make the 3D laboratory dramatically more interactive
+
+The current project is attractive, but the interaction model is still relatively limited.
+
+Turn the 3D environment into a functional optical laboratory.
+
+Direct manipulation
+
+Users should be able to:
+
+- Select optical instruments by clicking or tapping them.
+- Drag suitable components to move them.
+- Rotate mirrors, prisms, polarizers and wave plates.
+- Adjust instrument wheels and knobs.
+- Move lenses along optical rails.
+- Move screens and detectors.
+- Adjust apertures.
+- Change material presets.
+- Toggle individual optical components.
+- Add and remove compatible apparatus.
+- Connect compatible components to an optical system.
+
+Build appropriate 3D interaction affordances.
+
+When a component is selected:
+
+- Highlight it clearly.
+- Show its name and type.
+- Show the active parameter values.
+- Show relevant adjustment handles.
+- Show relevant contextual controls.
+- Offer a focus-camera action.
+
+Do not force every adjustment through a remote bottom slider.
+
+The 3D instrument itself should feel interactive.
+
+Component manipulation
+
+Use stable interaction logic.
+
+Distinguish between:
+
+- Camera orbit
+- Camera pan
+- Camera zoom
+- Instrument selection
+- Instrument dragging
+- Instrument rotation
+- Slider interaction
+
+Avoid accidental manipulation when users are trying to rotate the camera.
+
+For mobile touch, provide sensible gesture handling and clear touch targets.
+
+Camera system
+
+Expand the camera system to cover each research department.
+
+Provide:
+
+- Laboratory overview
+- Department overview
+- Optical bench overview
+- Close-up instrument view
+- Ray-path view
+- Detector/screen view
+- Free orbit
+
+Camera transitions should be smooth, controlled and cancellable.
+
+The camera should never unexpectedly move while the user is manipulating an apparatus.
+
+---
+
+8. Transform the visual environment
+
+The visual ambition should be substantially higher than the current prototype.
+
+Preserve the project's visual identity rather than replacing it with a generic futuristic science-fiction aesthetic.
+
+The result should resemble a premium Art Deco optical research institute built with extraordinary craftsmanship.
+
+Architecture
+
+Expand the original gallery into several connected research spaces.
+
+Add:
+
+- Tall architectural volumes
+- Multi-level balconies or galleries where appropriate
+- Ornamental brass framing
+- Dark polished walnut
+- Deep blue marble and porcelain
+- Art Deco geometric inlays
+- Brass measurement engravings
+- Display cabinets containing optical instruments
+- Scientific diagrams mounted in frames
+- Illuminated glass partitions
+- Skylight structures
+- Precision equipment cabinets
+- Decorative scientific insignia
+- Controlled atmospheric depth
+
+Each department should have its own identity while remaining part of the same institution.
+
+The environment should feel designed, not procedurally cluttered.
+
+Instrument craftsmanship
+
+Every important apparatus should have recognisable mechanical structure.
+
+Examples:
+
+- Precision micrometer screws
+- Vernier scales
+- Rotary adjustment wheels
+- Engraved angle markings
+- Machined metal brackets
+- Glass mounts
+- Optical rail carriages
+- Adjustable clamps
+- Calibrated measurement scales
+- Detector housings
+
+Small mechanical details should reinforce the sense of a real research instrument.
+
+Use meaningful procedural geometry rather than simple coloured boxes.
+
+Dynamic lighting
+
+Make light the hero of the application.
+
+Enhance:
+
+- Refraction through glass
+- Spectral dispersion
+- Internal reflection
+- Beam propagation
+- Interference patterns
+- Diffraction displays
+- Polarization visualisations
+- Glass reflections
+- Contact shadows
+- Atmospheric light shafts
+
+Add animated beam pulses or controlled light propagation effects where they improve understanding.
+
+Make the new wave-optics and interferometry stations visually distinctive.
+
+Use bloom carefully. Avoid overexposure and excessive glowing effects.
+
+3D measurement displays
+
+Projection screens and apparatus displays should behave like scientific equipment.
+
+Show live results on screens in the 3D environment:
+
+- Spectrum plots
+- Interference fringes
+- Diffraction intensity curves
+- Polarization diagrams
+- Detector measurements
+- Wavelength readouts
+- Optical path measurements
+- Imaging focus information
+
+These displays should update from actual simulation outputs.
+
+---
+
+9. Design a much richer interface
+
+Do not simply keep adding controls to the existing bottom dock.
+
+The existing HUD is a useful starting point, but the new application needs a more deliberate information architecture.
+
+Create a professional scientific instrument interface.
+
+Main navigation
+
+Provide clear access to:
+
+- Laboratory overview
+- Departments
+- Experiments
+- Free construction
+- Material library
+- Saved workspaces
+- Lab notebook
+- Settings
+
+The 3D laboratory should remain the main visual focus.
+
+Contextual instrument inspector
+
+When a user selects an instrument, present a contextual inspector.
+
+For example, selecting a prism should reveal:
+
+- Material
+- Refractive-index model
+- Apex angle
+- Position
+- Orientation
+- Optical radius/dimensions
+- Wavelength settings
+- Incidence angle
+- Deviation angle
+- Dispersion
+- Total internal reflection status
+
+Selecting a lens should reveal:
+
+- Lens type
+- Focal length
+- Position
+- Aperture
+- Object distance
+- Image distance
+- Magnification
+- Real/virtual image state
+- Focus error
+- Blur measurement
+
+Selecting an interferometer mirror should expose:
+
+- Position
+- Orientation
+- Path length
+- Phase implications
+- Alignment controls
+
+The controls must depend on the selected instrument.
+
+Scientific telemetry
+
+Introduce a live telemetry area.
+
+Show appropriate values for the active experiment, including:
+
+- Wavelength
+- Frequency
+- Refractive index
+- Incident angle
+- Refraction angle
+- Critical angle
+- Optical path length
+- Phase difference
+- Intensity
+- Power
+- Focus distance
+- Magnification
+- Polarization state
+- Numerical aperture
+
+Do not display irrelevant or fabricated numbers.
+
+Graphs and charts
+
+Add an interactive scientific plotting system.
+
+At minimum, support:
+
+- Refractive index versus wavelength
+- Diffraction intensity versus position
+- Interference intensity versus position
+- Lens ray-fan/spot information
+- Optical path difference
+- Detector intensity
+- Polarizer transmission versus angle
+- Spectrometer output
+
+Graphs should update when parameters change.
+
+Allow users to toggle relevant series and compare results.
+
+Lab notebook
+
+Introduce a lab notebook for each experiment.
+
+It should record:
+
+- Experiment name
+- Initial parameters
+- Important parameter changes
+- Final measurements
+- Completion status
+- Date/time
+- Notes entered by the user
+
+Persist notebook data locally.
+
+Allow users to export measurement data as CSV.
+
+Provide a useful reset and delete mechanism.
+
+Physics inspector
+
+Expand the existing Physics panel into a genuine scientific explanation interface.
+
+For each experiment, show:
+
+- Governing equation
+- Variable definitions
+- Current parameter values
+- Substitution into the equation
+- Calculated result
+- Physical interpretation
+
+Keep explanations concise by default, but allow the user to open deeper derivations.
+
+The UI should help the user connect the visible 3D result to the mathematical model.
+
+---
+
+10. Introduce reusable workspaces and persistence
+
+Users should be able to build and return to their own optical setups.
+
+Add a local workspace system.
+
+Support:
+
+- Save workspace
+- Load workspace
+- Duplicate workspace
+- Rename workspace
+- Delete workspace
+- Reset workspace
+- Export workspace configuration
+- Import a validated workspace configuration
+
+Use versioned local persistence.
+
+Include schema versioning and migrations so future application changes do not silently break saved workspaces.
+
+Extend the existing shareable URL functionality.
+
+A shared URL should be able to reproduce the important state of a supported experiment or workspace, including:
+
+- Active department
+- Active station
+- Simulation mode
+- Component configurations
+- Material selections
+- Wavelength selections
+- Relevant optical parameters
+- Camera focus where appropriate
+
+Validate and clamp all imported values.
+
+Do not trust URL parameters or imported JSON.
+
+The application should continue to work without a backend, API keys or account creation.
+
+---
+
+11. Scientific correctness is non-negotiable
+
+This project must not become a collection of attractive visual approximations presented as exact physics.
+
+For every new scientific feature:
+
+1. Select an appropriate mathematical model.
+2. Document its assumptions.
+3. Implement it as a testable calculation.
+4. Compare results against known analytical cases.
+5. Expose important model limitations in the UI.
+6. Ensure the 3D presentation corresponds to the calculation.
+
+Important distinctions:
+
+- Geometric ray optics is not wave optics.
+- Scalar wave optics is not a complete electromagnetic field solver.
+- Paraxial lens models are not exact lens-surface ray tracing.
+- A visual beam effect is not a measurement of optical power.
+- A simulated polarization glyph is not a substitute for a polarization calculation.
+
+Use approximations where appropriate, but label them correctly.
+
+Prioritise scientifically valid, well-tested models over superficially impressive but incorrect complexity.
+
+---
+
+12. Performance and rendering requirements
+
+The application must remain responsive.
+
+The new complexity must not destroy the performance engineering already present in "SpectralViewport.tsx".
+
+Preserve and improve:
+
+- Software WebGL detection
+- Graceful WebGL fallback
+- Context-loss handling
+- Dynamic rendering quality
+- On-demand rendering for software GPUs
+- Reduced-motion support
+- Resource disposal
+- Geometry/material reuse
+- Procedural assets
+- Responsive resizing
+
+Performance targets
+
+Aim for:
+
+- Smooth 60 FPS on capable desktop GPUs.
+- At least 30 FPS on supported mid-range devices with an appropriate quality profile.
+- No unnecessary continuous render loop on software-rendered systems.
+- No unbounded geometry or material allocations during interaction.
+- No memory leaks when switching departments or experiments.
+
+Use:
+
+- Instanced meshes where appropriate
+- Shared geometries
+- Material reuse
+- Object pooling
+- Efficient ray renderers
+- Controlled postprocessing
+- Adaptive pixel ratio
+- Simplified rendering modes on weaker hardware
+
+Heavy wave calculations should not block the UI.
+
+Use Web Workers for computational tasks when profiling demonstrates a real benefit.
+
+Do not introduce a complicated worker architecture prematurely.
+
+Quality profiles
+
+Provide:
+
+- High
+- Balanced
+- Performance
+
+Allow the application to choose a sensible default based on device capabilities.
+
+Maintain a functional lower-quality mode for software WebGL.
+
+The physics results must remain identical regardless of graphics quality.
+
+---
+
+13. Architecture and implementation discipline
+
+Do not rewrite everything in one unstructured operation.
+
+Use a staged implementation plan.
+
+Create a short "docs/OVERDRIVE_PLAN.md" describing the architecture, dependencies, migration strategy and implementation milestones.
+
+Then execute the plan.
+
+Phase 1 — Audit and preserve the foundation
+
+- Run the current tests.
+- Run lint and typecheck.
+- Run the production build.
+- Identify existing behaviour and regressions to protect.
+- Document the current simulation model.
+- Identify which types and functions can be reused.
+- Create the new modular architecture without breaking the current application.
+
+The existing experiments must remain completable.
+
+Phase 2 — General optical component system
+
+- Implement common optical component types.
+- Implement component identifiers and configuration.
+- Introduce a more general optical-system graph.
+- Build modular geometric optics operations.
+- Preserve existing prism, lens and mirror behaviour through adapters.
+- Add deterministic simulation tests.
+
+Phase 3 — New physics engines
+
+Implement in this order:
+
+1. Material dispersion and improved glass catalogue.
+2. Diffraction.
+3. Interference.
+4. Polarization.
+5. Interferometry.
+6. Fibre optics.
+7. Imaging and spectroscopy.
+
+Test each subsystem independently.
+
+Do not build the visual interface around unimplemented physics.
+
+Phase 4 — New 3D apparatus
+
+Implement the new instrument geometry.
+
+Prioritise:
+
+1. Slit and grating apparatus.
+2. Polarizers and wave plates.
+3. Beam splitter and Michelson interferometer.
+4. Optical fibre station.
+5. Telescope and microscope.
+6. Spectrometer and detectors.
+
+Make each instrument selectable and controllable.
+
+Phase 5 — Laboratory expansion
+
+Create the new research departments.
+
+Add camera transitions, station navigation, room-specific apparatus, signage and distinct lighting.
+
+Keep the original gallery recognisable.
+
+Phase 6 — User interface
+
+Implement:
+
+- Department navigation
+- Instrument inspector
+- Advanced controls
+- Scientific telemetry
+- Interactive graphs
+- Experiment catalogue
+- Lab notebook
+- Workspace saving and loading
+- Extended share-state handling
+
+Phase 7 — Experiments and education
+
+Implement at least 16 properly functioning guided experiments.
+
+Make every completion criterion measurable and connected to actual outputs.
+
+Phase 8 — Visual polish and performance
+
+Improve:
+
+- Materials
+- Geometry
+- Lighting
+- Beam rendering
+- Scientific displays
+- Camera transitions
+- Responsive interface
+- Touch interaction
+- Performance fallbacks
+
+Phase 9 — Final QA
+
+Run all available checks.
+
+Inspect the application at:
+
+- 1440 × 900 desktop
+- 1280 × 800 laptop
+- 844 × 390 mobile landscape
+- 390 × 844 mobile portrait
+- 360 × 800 narrow mobile
+
+Verify that the application remains usable at all these sizes.
+
+---
+
+14. Testing requirements
+
+Expand the current "src/tests/optics.test.ts" rather than relying on manual visual inspection.
+
+Add tests for every new mathematical subsystem.
+
+At minimum:
+
+Geometric optics
+
+- Reflection angle equality
+- Snell's law
+- Critical angle
+- Total internal reflection
+- Prism deviation
+- Dispersion ordering
+- Optical path calculations
+- Component intersection
+- Multi-element ray propagation
+- Energy accounting where the model supports it
+
+Wave optics
+
+- Single-slit minima
+- Double-slit fringe spacing
+- Wavelength dependence
+- Grating-order behaviour
+- Interference phase relationships
+- Coherent versus incoherent addition
+- Numerically stable zero-angle limits
+
+Polarization
+
+- Malus's law
+- Crossed polarizers
+- Parallel polarizers
+- Half-wave plate transformation
+- Quarter-wave plate transformation
+- Jones matrix composition
+- Stokes-state validity
+
+Photonics
+
+- Numerical aperture
+- Acceptance angle
+- Critical angle in a fibre
+- Attenuation calculations
+- Michelson phase change
+- Fringe movement with mirror displacement
+- Resonator stability condition
+
+Imaging and spectroscopy
+
+- Thin-lens equation
+- Magnification
+- Telescope magnification
+- Rayleigh resolution
+- Wavelength calibration
+- Detector calculations
+
+Application behaviour
+
+- Experiment completion
+- Workspace save/load
+- URL-state serialization
+- URL-state validation
+- Persistence migrations
+- Component selection
+- Reset behaviour
+
+Use analytical reference values and tolerances.
+
+Make sure calculations remain finite and stable at extreme but valid parameter values.
+
+Do not silently accept "NaN", "Infinity" or invalid configurations.
+
+---
+
+15. Final acceptance criteria
+
+The project is not complete merely because it compiles or looks more impressive.
+
+The following must be implemented and demonstrable.
+
+Area| Required outcome
+Laboratory| At least five distinct research departments or station areas
+Geometric optics| Existing functionality retained and expanded
+Wave optics| Working single-slit, double-slit and grating simulations
+Polarization| Working polarizer, analyzer and wave-plate calculations
+Interferometry| Working Michelson model and visual output
+Photonics| Working optical-fibre model with numerical aperture
+Imaging| Working telescope and microscope stations
+Spectroscopy| Working source-to-detector wavelength simulation
+Materials| Expanded, documented optical material library
+Apparatus| At least ten meaningful interactive instrument/component classes
+Experiments| At least sixteen genuinely playable guided experiments
+Ray system| Multi-component optical paths and branching where appropriate
+Measurements| Live numeric telemetry and interactive scientific graphs
+User interaction| Direct component selection and appropriate manipulation
+Persistence| Versioned local workspaces and experiment records
+Sharing| Validated, reproducible experiment/workspace URLs
+Mobile| Functional responsive UI and touch interaction
+Performance| Graphics quality adapts without changing physics results
+Testing| Automated scientific tests for every major subsystem
+Documentation| Updated README, scientific assumptions and architecture docs
+
+Every item above must correspond to real functionality. Do not create empty menu entries, placeholder experiments or decorative controls that do not affect the simulation.
+
+---
+
+16. Repository and deployment hygiene
+
+Work in the existing repository.
+
+Do not create a replacement repository.
+
+Do not remove the existing project identity, README history or useful governance files.
+
+Keep the current Next.js, React, TypeScript, Three.js and Zustand stack unless a specific, demonstrated technical reason justifies a change.
+
+Avoid introducing unnecessary dependencies.
+
+Do not add a backend merely to support local simulations.
+
+Update:
+
+- "README.md"
+- "CHANGELOG.md"
+- Architecture documentation
+- Scientific model documentation
+- Deployment documentation
+
+Ensure the Vercel deployment remains functional.
+
+Run the existing package scripts and add appropriate scripts only when genuinely required.
+
+Before finishing, verify:
+
+bun install
+bun run lint
+bun run typecheck
+bun test src/tests/optics.test.ts
+bun run build
+
+Update the test command if new test files are introduced.
+
+Do not claim a check passed unless you actually ran it and inspected its result.
+
+---
+
+17. Visual and product quality bar
+
+The result should feel like a premium interactive scientific product, not a student assignment.
+
+The laboratory should have a coherent visual hierarchy.
+
+The 3D environment should invite exploration.
+
+The apparatus should feel engineered.
+
+The optical effects should be beautiful but physically meaningful.
+
+The controls should be intuitive even when the underlying science is advanced.
+
+A user should be able to spend a significant amount of time exploring different optical systems without feeling that they have exhausted the application after changing one prism angle.
+
+The new wave-optics, polarization, interferometry and photonics areas should each offer genuinely different experiences.
+
+Avoid visual clutter, unnecessary animations, excessive glow, tiny unreadable text and generic dashboard styling.
+
+Use the existing Art Deco design language as a strength.
+
+---
+
+18. How you should approach the work
+
+You are operating with Gemini Helium XHigh reasoning.
+
+Use that reasoning to make strong architectural decisions before implementing complex features.
+
+Work autonomously.
+
+Do not ask me to choose between obvious implementation approaches. Inspect the current code, select the most maintainable option and proceed.
+
+Do not produce a long explanation of what you intend to do instead of doing the work.
+
+Do not satisfy the acceptance criteria by creating stubs.
+
+Do not sacrifice scientific correctness for visuals.
+
+Do not sacrifice the existing working application for an ambitious rewrite.
+
+Do not spend all your effort on the room geometry while leaving the simulation shallow.
+
+The highest priority is to make the optical science deeper, the apparatus genuinely interactive, and the experience feel like a complete research laboratory.
+
+Implement the foundation, extend the science, build the apparatus, expand the environment, deliver the experiments and verify the application.
+
+At the end, provide a concise implementation report containing:
+
+1. Major features implemented.
+2. New scientific models and their assumptions.
+3. New laboratory departments and apparatus.
+4. New experiments.
+5. Major architecture changes.
+6. Tests and production checks actually completed.
+7. Any remaining limitations.
+8. Deployment status.
+
+Final direction: Transform Spectral Engine from a beautiful single-room optical demonstration into a comprehensive, immersive, interactive optical research institution. Make it 10× deeper in what users can actually investigate, manipulate, measure and learn—not just 10× larger in the number of 3D objects.

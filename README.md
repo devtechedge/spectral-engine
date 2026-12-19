@@ -1,89 +1,98 @@
-# Spectral Engine
+# Spectral Engine — The Grand Optical Laboratory
 
-Interactive 3D Art Deco optical laboratory modeling reflection, Snell's law refraction, Cauchy dispersion, thin-lens convergence, and multi-mirror beam routing in real time.
+Interactive 3D Art Deco optical laboratory spanning five research departments, ten verified optical materials, eighteen guided experiments, and real-time pure TypeScript physics engines.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-d4ad64?style=flat-square&logo=vercel&labelColor=09111d)](https://spectral-engine-chi.vercel.app)
-[![CI](https://github.com/devtechedge/spectral-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/devtechedge/spectral-engine/actions/workflows/ci.yml)
-[![Next.js](https://img.shields.io/badge/Next.js-15-09111d?style=flat-square&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-09111d?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![Three.js](https://img.shields.io/badge/Three.js-0.187-09111d?style=flat-square&logo=three.dot.js)](https://threejs.org/)
-[![License](https://img.shields.io/badge/License-MIT-d4ad64?style=flat-square&labelColor=09111d)](LICENSE)
+Created for `github.com/devtechedge`.
 
----
+## Five Research Departments
 
-## Live Demo
+- **Dept. A · Geometric Optics Gallery:** Snell's law refraction, Cauchy/Sellmeier dispersion, total internal reflection, thin-lens imaging, multi-mirror routing, and branching beam-splitter optical graphs (`traceOpticalGraph`).
+- **Dept. B · Wave Optics Chamber:** Single-slit diffraction, Young's double-slit interference, multi-slit gratings, coherence visibility, Fraunhofer & Fresnel-approx regimes, expanding 3D wavefront arcs, and a live `CanvasTexture` diffraction screen.
+- **Dept. C · Polarization Laboratory:** 2×2 complex Jones & Stokes calculus, Malus's law, Brewster's angle Fresnel reflectance (`R_s`/`R_p`), Quarter-Wave & Half-Wave plates, calcite uniaxial birefringence, animated 3D E-field polarization vectors, and a live Stokes ellipse screen.
+- **Dept. D · Photonics & Interferometry Wing:** Switchable **Michelson Interferometer** (live concentric fringe rings), **Mach-Zehnder Interferometer** (complementary D1/D2 power switching), **Step-Index Optical Fibre** (NA, acceptance cone, bend loss), and **Two-Mirror Laser Resonator** (`g₁g₂` stability & FSR).
+- **Dept. E · Imaging & Spectroscopy Observatory:** Switchable **Refracting Telescope** (angular magnification & Rayleigh limit), **Compound Microscope** (Abbe resolution), and **128-Channel Spectrometer** (Hydrogen, Sodium, Mercury, and Mystery mixed spectra).
 
-**[https://spectral-engine-chi.vercel.app](https://spectral-engine-chi.vercel.app)**
+## Features & Tools
 
-> **Status:** Client-side only simulation with no backend, database, or API keys required. Textures, geometry, shaders, icons, OpenGraph cards, and optional Web Audio cues are all procedural and self-contained.
+- **18 Guided Experiments (`Labs`)** across 4 tracks (Geometric, Wave, Polarization, Photonics) evaluated strictly from live physics outputs with locally persisted progress.
+- **10-Material Dispersion Database (`Charts`)** with Sellmeier/Cauchy curves, Abbe numbers, critical/Brewster angles, and dual-material comparison plots.
+- **Scientific SVG Charts & Physics Derivations** showing governing equations, live variables, and honest model assumptions.
+- **Lab Notebook & Saved Workspaces** persisted locally with CSV notebook export and validated JSON workspace import/export.
+- **Quality Profiles (`Settings`)** (`High` / `Balanced` / `Performance`) plus department-scoped **Shareable Permalinks**.
 
----
+## Controls & Keyboard Shortcuts
 
-## Features
+- **Orbit / Zoom / Pan:** Drag, scroll, or right-drag in the 3D viewport.
+- **Select Instrument:** Click directly on any optical instrument or choose it from the bottom dock.
+- **`1` – `5`:** Switch camera presets (Overview, Apparatus, Workbench, Ray Path, Free View).
+- **`H`:** Collapse or expand the control dock.
+- **`R`:** Reset the current mode or experiment.
+- **`Escape`:** Close the Physics reference panel.
 
-- **Real-time ray tracing:** Pure TypeScript geometric-optics engine computing reflection, Snell's law refraction, total internal reflection, Cauchy dispersion, and thin-lens focusing (`1/f = 1/d_o + 1/d_i`).
-- **Three modes:** Explore, Free Lab, and guided Experiments:
-  - **A - Split the Light:** Rotate the prism to separate a full spectrum onto Screen I without total internal reflection.
-  - **B - Find the Focus:** Slide the converging lens and Screen II along the rail until the beam converges on the reticle.
-  - **C - Guide the Beam:** Aim Mirror A and Mirror B through both apertures onto the bullseye target on Screen III.
-- **Glass presets (Cauchy model):** Crown Glass (`N-BK7`), Dense Flint (`N-SF11`), Fused Silica (`SiO2`), and Optical Diamond (`C-Ref`), with 7 toggleable spectral bands (`680 nm - 410 nm`).
-- **Shareable state:** Copy a validated URL encoding mode, experiment, glass preset, angles, rail positions, and active wavelengths (for example `/?mode=experiments&exp=C&mA=-135&mB=45`).
-- **Procedural 3D gallery:** 18 x 14 x 8 m Art Deco space with brass-gimbal prism, optical rail, concave and plane mirrors, skylight shafts, and three calibrated projection screens.
+## Architecture
 
----
+- `src/optics/` — Independent pure TypeScript geometric-optics engine (vector math, Snell's law refraction, total internal reflection, Cauchy dispersion, thin-lens equation, prism minimum deviation, ray tracer).
+- `src/scene/` — Procedural CanvasTextures, PBR/physical glass material library, Art Deco gallery architecture, multi-part instrument builders, and pooled volumetric ray renderer.
+- `src/shaders/` — Custom GLSL volumetric light shaft and caustic projection shaders.
+- `src/cameras/` — Five curated camera presets with smooth damped transitions.
+- `src/state/` — Zustand store synchronously updating simulation state.
+- `src/utils/` — Shareable URL serialization/validation, canonical site URL resolver, and optional Web Audio interaction sounds.
+- `src/components/` — Three.js viewport wrapper, Art Deco HUD, error boundary, and WebGL2 fallback.
+- `src/tests/` — Node unit tests covering dispersion, reflection, refraction, TIR, thin-lens math, experiment completion logic, edge-case finiteness, and URL permalink validation.
 
-## Controls
-
-| Input | Action |
-| --- | --- |
-| Drag / Scroll / Right-drag | Orbit, zoom, and pan |
-| Click instrument | Select optical instrument |
-| `1` - `5` | Switch camera presets |
-| `H` | Collapse or expand control dock |
-| `R` | Reset current mode or experiment |
-| `Esc` | Close Physics reference panel |
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-| --- | --- |
-| Framework | Next.js 15 (App Router), React 19 |
-| Language | TypeScript 5 |
-| 3D & Shaders | Three.js, custom GLSL, procedural CanvasTextures |
-| State | Zustand, validated URL query state |
-| Styling | Tailwind CSS v4 |
-| Hosting & CI | Vercel, GitHub Actions, Bun |
-
----
-
-## Quick Start
+## Development & Verification
 
 ```bash
 bun install
 bun run dev
 ```
 
-Verify locally (also works with `npm run <script>`):
+Canonical verification commands (also enforced in `.github/workflows/ci.yml`):
 
 ```bash
 bun run lint
 bun run typecheck
-bun test src/tests/optics.test.ts
+bun run test
 bun run build
 ```
 
----
+All commands also work with `npm run <script>`.
 
-## Limitations
+## Deployment (Vercel & GitHub)
 
-- Uses geometric ray optics rather than a full wave-optics diffraction solver or spectral path tracer.
-- Volumetric skylight shafts, dust particles, and caustic rings are real-time visual approximations.
-- Software WebGL environments automatically fall back to single-pass glass rendering while keeping geometry and optical math identical.
+- **Zero required environment variables:** No API keys, database, or OAuth configuration are needed.
+- **Optional variable:** `NEXT_PUBLIC_SITE_URL` overrides the auto-detected `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL` for OpenGraph, `robots.txt`, and `sitemap.xml`.
+- **Full runbook:** See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) and [`vercel.json`](vercel.json).
+- **Dev/build isolation:** `next.config.ts` routes `next dev` output to `.next-dev` and production builds/servers to `.next`, preventing manifest races if a dev server is active during build.
 
----
+## Optical Glass Presets (Cauchy Model)
+
+`n(λ_μm) = A + B / λ_μm²`
+
+- **Crown Glass (N-BK7):** `A = 1.5046`, `B = 0.00420` (Abbe `Vd ≈ 64.2`)
+- **Dense Flint (N-SF11):** `A = 1.7280`, `B = 0.01342` (Abbe `Vd ≈ 25.8`)
+- **Fused Silica (SiO₂):** `A = 1.4492`, `B = 0.00354` (Abbe `Vd ≈ 67.8`)
+- **Optical Diamond (C-Ref):** `A = 2.3820`, `B = 0.01290` (Abbe `Vd ≈ 55.3`)
+
+## Honest Limitations
+
+- This is an interactive **geometric-optics** simulation rather than a full wave-optics diffraction solver or spectral path tracer.
+- Volumetric skylight shafts, dust particles, and beneath-prism caustic rings are stylized real-time approximations for clarity and interactive frame rates.
+- On software WebGL renderers (headless Chromium / no-GPU environments), physical transmission, shadows, and bloom post-processing automatically fall back to lightweight single-pass glass rendering while preserving identical scene geometry, materials, and optical math.
+- All textures, geometries, social preview images, icons, and optional Web Audio interaction sounds are 100% self-contained with zero external runtime asset requests.
+- Unused starter scaffold packages (`@google/genai`, `@hookform/resolvers`, `motion`, `firebase-tools`) are documented in `docs/DEPLOYMENT.md` for optional future pruning.
+
+## Project Knowledge Base & OSS
+
+- [`dev-memory/`](dev-memory/README.md) — Architecture invariants, sign conventions, rendering trade-offs, and debugging memory.
+- [`curator/`](curator/README.md) — Visual, material, texture, camera, and scientific preset catalog.
+- [`journey/`](journey/README.md) — Chronological engineering log from prototype through v1.0.0 hardening.
+- [`learn/`](learn/README.md) — Interactive physics & graphics guide with deep links into the lab.
+- [`oss/`](oss/README.md) — Open-source readiness hub, contributor entry points, and good first issues.
+- [`refine/`](refine/README.md) — Completed v1.0.0 polish ledger and next-tier roadmap.
+- [`github-repo-presentation/`](github-repo-presentation/README.md) — Repo metadata, badges, executive summary, screenshot checklist, and release copy.
+- Governance: [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) · [`SECURITY.md`](SECURITY.md) · [`CHANGELOG.md`](CHANGELOG.md)
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT — see [`LICENSE`](LICENSE).

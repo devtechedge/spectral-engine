@@ -2,6 +2,19 @@
 
 All notable changes to **Spectral Engine** are documented in this file.
 
+## [2.0.0] — 2026-12-19 — The Grand Optical Laboratory
+
+### Added
+- **5 interactive 3D research departments** sharing the Art Deco optical gallery: **Geometric Optics**, **Wave Optics** (single-slit, double-slit, N-slit grating, Fresnel approx, live `CanvasTexture` heatmap), **Polarization** (Jones/Stokes calculus, Malus's law, Brewster Fresnel reflectance, QWP/HWP/calcite birefringence, animated 3D E-field helix), **Photonics & Interferometry** (Michelson, Mach-Zehnder, step-index optical fibre TIR, two-mirror laser resonator stability), and **Imaging & Spectroscopy** (refracting telescope, compound microscope, 128-channel spectrometer).
+- **10-material verified optical database** (`src/optics/core/materials.ts`) with Sellmeier & Cauchy models (N-BK7, N-SF11, Fused Silica, Borofloat 33, Optical Diamond, Sapphire, birefringent Calcite o/e rays, PMMA, Distilled Water, Dry Air STP), Abbe numbers, Brewster angles, critical angles, and dual-material comparison chart.
+- **Branching optical system graph tracer** (`src/optics/core/components.ts`) supporting mirrors, 50/50 beam splitters, glass blocks, lenses, apertures, and detectors with power accounting.
+- **18 genuinely playable guided experiments** across 4 tracks (`src/experiments/catalog.ts`), evaluated strictly from live physics outputs with locally persisted completion tracking.
+- **Zero-dependency SVG Scientific Charts** (`src/components/ScientificCharts.tsx`), **Physics Derivations** drawer, **Lab Notebook** with CSV export, **Versioned Saved Workspaces** (JSON export/validated import), **Quality Profiles** (`high`/`balanced`/`performance`), and extended department-scoped shareable URL permalinks.
+- Expanded `node:test` verification suite (`src/tests/grandLab.test.ts` + `src/tests/optics.test.ts` = 23 tests).
+
+### Fixed
+- Fixed infrared Sellmeier denominator sign guard in `evalSellmeier` (prevented clamping negative `λ² - C₃` terms to positive values), caught by the new 10-material accuracy unit test.
+
 ## [1.0.0] — 2026-12-19
 
 ### Added
