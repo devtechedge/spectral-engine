@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = 'https://spectral-engine.vercel.app';
+const DEFAULT_SITE_URL = 'https://spectral-engine-chi.vercel.app';
 
 /**
  * Resolves the canonical public origin for metadataBase, OpenGraph, robots.txt, and sitemap.xml.
