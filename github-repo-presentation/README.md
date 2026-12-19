@@ -2,7 +2,7 @@
 
 Copy-paste metadata, badges, visual showcase plan, and release notes for `github.com/devtechedge/spectral-engine`.
 
-Last verified: 20 Dec 2026 against the live repository (`main` at `3871bdf`, code line `v2.0.0`).
+Last verified: 20 Dec 2026 against the live repository (code line `v2.0.0`).
 
 ---
 
@@ -50,17 +50,19 @@ The CI badge is honest: the check-run "Lint, Typecheck, Test & Build" is `succes
 
 **Spectral Engine** is a creative engineering showcase rather than shader eye candy alone. The physics layer (`src/optics/`) is fully decoupled from Three.js and verified by 23 deterministic unit tests covering Cauchy and Sellmeier dispersion, TIR, minimum deviation, thin-lens imaging, diffraction, Jones calculus, interferometry, numerical stability across extreme angles, and hostile URL parameter sanitization. All textures, shaders, sound cues, icons, and social preview cards are generated procedurally with zero external runtime asset dependencies, and the renderer degrades through quality profiles on software WebGL without changing the optical math. Build isolation (`.next-dev` versus `.next`), zero-warning ESLint/TypeScript/build CI, security headers, and strict client-side hydration round out production readiness.
 
-## 6. Screenshot Plan (pending)
+## 6. Screenshots (captured 20 Dec 2026)
 
-No `docs/screenshots/` directory exists yet. Capture these 5 shots on a hardware GPU and commit them for the README gallery:
+Five department captures are committed in `docs/screenshots/` and shown in the README:
 
-1. **Hero Shot (`overview`):** Geometric Optics department with the Dense Flint dispersion fan across Screen I.
-2. **Wave Chamber:** Double-slit interference profile with the live diffraction heatmap.
-3. **Polarization Lab:** Stokes ellipse plus the 3D E-field helix with a quarter-wave plate active.
-4. **Photonics Wing:** Michelson interferometer fringe rings, or the Mach-Zehnder complementary outputs.
-5. **Mobile Portrait (`390×844`):** Unobstructed vertical framing with the collapsed control dock.
+| File | View |
+| --- | --- |
+| `01-overview.jpg` | Geometric Optics gallery, Dense Flint dispersion fan across Screen I |
+| `02-wave.jpg` | Wave Optics, double slit with the live diffraction profile |
+| `03-polarization.jpg` | Polarization lab with a quarter-wave plate (Stokes ellipse, Malus transmission) |
+| `04-photonics.jpg` | Photonics wing, Michelson interferometer fringes |
+| `05-imaging.jpg` | Imaging observatory, 128-channel spectrometer on the hydrogen source |
 
-Use kebab-case names (`01-overview.png`, `02-wave.png`, ...) and push binaries with GitHub Desktop rather than the web file editor.
+Captured with headless Chrome over CDP from the production alias and verified visually. They are software-WebGL renders (bloom and shadows auto-disabled), and JPEG at quality 88 keeps each one at 140-185 KB instead of 750-850 KB as PNG. A mobile capture was deliberately dropped: at 390 px the header nav clips its labels.
 
 ## 7. Social Preview (pending)
 
@@ -97,8 +99,8 @@ Spectral Engine remains an interactive geometric-optics and instrument simulatio
 | Homepage URL | Done |
 | Topics (11) | Done |
 | README first-visual layout | Done (v2 rewrite landed) |
-| CI badge backed by a real success | Done (`3871bdf`) |
+| CI badge backed by a real success | Verified earlier; CI has broken twice since (TS 7, lockfile drift) and is re-checked via `gh run list` |
 | Release `v2.0.0` | Pending (only `v1.0.0` exists) |
 | `package.json` version | Pending (still `0.1.0`) |
-| Screenshots in `docs/screenshots/` | Pending |
+| Screenshots in `docs/screenshots/` | Done (5 JPEGs) |
 | Social preview upload | Pending (manual, no API) |
