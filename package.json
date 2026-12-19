@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "NODE_ENV=production next build",
+    "build": "node scripts/build.mjs",
     "start": "next start",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "npx --yes tsx --test src/tests/optics.test.ts",
     "clean": "next clean"
   },
   "dependencies": {

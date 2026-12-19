@@ -13,6 +13,7 @@ import {
 } from '../optics/types';
 import { createPresetConfig, traceOpticalSystem } from '../optics/tracer';
 import type { CameraPresetId } from '../cameras/presets';
+import type { ShareParams } from '../utils/shareState';
 
 interface LabStore {
   config: LabConfig;
@@ -49,6 +50,7 @@ interface LabStore {
   setDockOpen: (open: boolean) => void;
   toggleSound: () => void;
   setSceneReady: (ready: boolean) => void;
+  applyShareParams: (params: ShareParams) => void;
   resetCurrent: () => void;
 }
 
@@ -183,6 +185,51 @@ export const useLabStore = create<LabStore>((set, get) => ({
   setDockOpen: (dockOpen) => set({ dockOpen }),
   toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
   setSceneReady: (sceneReady) => set({ sceneReady }),
+
+  applyShareParams: (params) => {
+    const mode = params.mode ?? get().config.mode;
+    const exp = params.experiment ?? get().config.activeExperiment;
+    const base = createPresetConfig(mode, exp);
+    const nextCfg: LabConfig = {
+      ...base,
+      glassId: params.glassId ?? base.glassId,
+      prismYawDeg: params.prismYawDeg ?? base.prismYawDeg,
+      lensPos: {
+        ...base.lensPos,
+        x: params.lensX ?? base.lensPos.x,
+      },
+      lensType: params.lensType ?? base.lensType,
+      lensFocalLength: params.lensFocalLength ?? base.lensFocalLength,
+      screenBPos: {
+        ...base.screenBPos,
+        x: params.screenBX ?? base.screenBPos.x,
+      },
+      mirrorAYawDeg: params.mirrorAYawDeg ?? base.mirrorAYawDeg,
+      mirrorBYawDeg: params.mirrorBYawDeg ?? base.mirrorBYawDeg,
+      concaveMirrorYawDeg: params.concaveMirrorYawDeg ?? base.concaveMirrorYawDeg,
+      enabledWavelengths: params.enabledWavelengths ?? base.enabledWavelengths,
+    };
+    const defaultSel: OpticalComponentId =
+      mode === 'experiments'
+        ? exp === 'B'
+          ? 'lens'
+          : exp === 'C'
+          ? 'mirrorA'
+          : 'prism'
+        : 'prism';
+    const nextCam: CameraPresetId =
+      mode === 'experiments' && exp === 'B'
+        ? 'workbench'
+        : mode === 'experiments' && exp === 'C'
+        ? 'rayPath'
+        : 'overview';
+    set((s) => ({
+      ...recompute(nextCfg),
+      selectedId: defaultSel,
+      activeCamera: nextCam,
+      cameraRequestNonce: s.cameraRequestNonce + 1,
+    }));
+  },
 
   resetCurrent: () => {
     const { mode, activeExperiment } = get().config;

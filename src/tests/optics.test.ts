@@ -164,3 +164,94 @@ test('Experiment C is completable by orienting Mirror A (-135°) and Mirror B (+
   assert.equal(solvedSim.apertures[0].passed, true);
   assert.equal(solvedSim.apertures[1].passed, true);
 });
+
+test('All four glass presets obey refractive index ordering across visible spectrum', () => {
+  for (const band of SPECTRAL_BANDS) {
+    const nSilica = cauchyRefractiveIndex(band.wavelengthNm, OPTICAL_GLASS_PRESETS.fusedSilica);
+    const nCrown = cauchyRefractiveIndex(band.wavelengthNm, OPTICAL_GLASS_PRESETS.crown);
+    const nFlint = cauchyRefractiveIndex(band.wavelengthNm, OPTICAL_GLASS_PRESETS.flint);
+    const nDiamond = cauchyRefractiveIndex(band.wavelengthNm, OPTICAL_GLASS_PRESETS.diamond);
+    assert.ok(
+      nDiamond > nFlint && nFlint > nCrown && nCrown > nSilica,
+      `Expected diamond > flint > crown > silica at ${band.wavelengthNm}nm`
+    );
+  }
+});
+
+test('Extreme prism angles stay numerically finite with no NaN or Infinity segments', () => {
+  const base = createPresetConfig('free', 'A');
+  for (const glassId of ['crown', 'flint', 'fusedSilica', 'diamond'] as const) {
+    for (const yaw of [-35, -20, 0, 20, 40]) {
+      const sim = traceOpticalSystem({ ...base, glassId, prismYawDeg: yaw });
+      for (const seg of sim.segments) {
+        for (const v of [seg.start.x, seg.start.y, seg.start.z, seg.end.x, seg.end.y, seg.end.z]) {
+          assert.ok(Number.isFinite(v), `Non-finite coordinate for ${glassId} @ ${yaw}°`);
+        }
+      }
+    }
+  }
+});
+
+test('Diverging lens in Experiment B produces virtual image and never falsely completes', () => {
+  const cfg = createPresetConfig('experiments', 'B');
+  const sim = traceOpticalSystem({ ...cfg, lensType: 'diverging' });
+  assert.equal(sim.thinLens.isVirtual, true);
+  assert.equal(sim.experimentB.completed, false);
+});
+
+test('Disabling spectral bands removes them cleanly from ray output and screen hits', () => {
+  const cfg = createPresetConfig('explore', 'A');
+  const sim = traceOpticalSystem({ ...cfg, enabledWavelengths: [680, 410] });
+  const hitWls = new Set(sim.screenHits.map((h) => h.wavelengthNm));
+  assert.equal(hitWls.size, 2);
+  assert.ok(hitWls.has(680) && hitWls.has(410));
+  assert.ok(!hitWls.has(530));
+});
+
+test('Preset configurations stay strictly within documented optical table bounds', () => {
+  const presets = [
+    createPresetConfig('explore', 'A'),
+    createPresetConfig('free', 'A'),
+    createPresetConfig('experiments', 'A'),
+    createPresetConfig('experiments', 'B'),
+    createPresetConfig('experiments', 'C'),
+  ];
+  for (const cfg of presets) {
+    if (cfg.mode === 'experiments' && cfg.activeExperiment === 'B') {
+      assert.ok(cfg.lensPos.x >= -1.6 && cfg.lensPos.x <= 1.4);
+    } else {
+      assert.ok(Math.abs(cfg.lensPos.x) < 4.5 && Math.abs(cfg.lensPos.z) < 2.6);
+    }
+    assert.ok(Math.abs(cfg.sourcePos.x) < 4.5 && Math.abs(cfg.sourcePos.z) < 2.6);
+    assert.ok(Math.abs(cfg.prismPos.x) < 4.5 && Math.abs(cfg.prismPos.z) < 2.6);
+    assert.ok(cfg.enabledWavelengths.length === SPECTRAL_BANDS.length);
+  }
+});
+
+test('Shareable URL params round-trip cleanly and clamp/reject malformed input', async () => {
+  const { parseShareParams, serializeShareParams } = await import('../utils/shareState');
+
+  const cfg = {
+    ...createPresetConfig('experiments', 'C'),
+    mirrorAYawDeg: -135,
+    mirrorBYawDeg: 45,
+  };
+  const qs = serializeShareParams(cfg);
+  const parsed = parseShareParams(qs);
+  assert.equal(parsed.mode, 'experiments');
+  assert.equal(parsed.experiment, 'C');
+  assert.equal(parsed.mirrorAYawDeg, -135);
+  assert.equal(parsed.mirrorBYawDeg, 45);
+
+  const hostile = parseShareParams(
+    '?mode=admin&exp=Z&glass=uranium&yaw=9999&lensX=NaN&mA=-500&wl=680,999,abc,410,680'
+  );
+  assert.equal(hostile.mode, undefined);
+  assert.equal(hostile.experiment, undefined);
+  assert.equal(hostile.glassId, undefined);
+  assert.equal(hostile.prismYawDeg, 40); // clamped max
+  assert.equal(hostile.lensX, undefined); // NaN rejected
+  assert.equal(hostile.mirrorAYawDeg, -180); // clamped min
+  assert.deepEqual(hostile.enabledWavelengths, [680, 410]); // deduped & filtered
+});
+

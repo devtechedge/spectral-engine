@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Spectral Engine">
+  <rect width="64" height="64" rx="10" fill="#09111d"/>
+  <rect x="3" y="3" width="58" height="58" rx="8" fill="none" stroke="#d4ad64" stroke-opacity="0.45" stroke-width="1.5"/>
+  <line x1="6" y1="36" x2="25" y2="33" stroke="#fff4dd" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="39" y1="30" x2="58" y2="18" stroke="#ff3d3d" stroke-width="2" stroke-linecap="round"/>
+  <line x1="39" y1="31" x2="58" y2="23" stroke="#ff8e2b" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="39" y1="32" x2="58" y2="28" stroke="#ffe14a" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="39" y1="33" x2="58" y2="33" stroke="#3be882" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="39" y1="34" x2="58" y2="38" stroke="#2fd3ff" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="39" y1="35" x2="58" y2="43" stroke="#4f74ff" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="39" y1="36" x2="58" y2="48" stroke="#9e5cff" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="32,14 48,46 16,46" fill="#7fc8f8" fill-opacity="0.16" stroke="#d4ad64" stroke-width="2.6" stroke-linejoin="round"/>
+  <line x1="25" y1="33" x2="39" y2="32" stroke="#f7e5c0" stroke-width="1.6" stroke-opacity="0.85"/>
+</svg>

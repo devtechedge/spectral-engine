@@ -8,6 +8,7 @@ import {
   ChevronUp,
   Eye,
   Info,
+  Link2,
   RotateCcw,
   Tag,
   Volume2,
@@ -24,6 +25,7 @@ import {
   type OpticalGlassId,
 } from '../optics/types';
 import { playBrassClick, playCompletionChime } from '../utils/audio';
+import { hasShareParams, parseShareParams, serializeShareParams } from '../utils/shareState';
 
 const MODE_OPTIONS: { id: LabMode; label: string }[] = [
   { id: 'explore', label: 'Explore' },
@@ -80,20 +82,55 @@ export function LabHUD() {
     toggleDock,
     setDockOpen,
     toggleSound,
+    applyShareParams,
     resetCurrent,
   } = useLabStore();
 
   const [showInfo, setShowInfo] = useState(false);
+  const [copiedShare, setCopiedShare] = useState(false);
   const didInitMobileRef = useRef(false);
+  const didInitUrlRef = useRef(false);
+  const copyTimerRef = useRef<number | null>(null);
 
-  // Start with the bottom dock collapsed on narrow mobile screens so the 3D apparatus is unobstructed
+  // Start with the bottom dock collapsed on narrow mobile screens and hydrate optional deep-link URL state once
   useEffect(() => {
-    if (didInitMobileRef.current) return;
-    didInitMobileRef.current = true;
-    if (typeof window !== 'undefined' && window.innerWidth < 640) {
-      queueMicrotask(() => setDockOpen(false));
+    if (!didInitMobileRef.current) {
+      didInitMobileRef.current = true;
+      if (typeof window !== 'undefined' && window.innerWidth < 640) {
+        queueMicrotask(() => setDockOpen(false));
+      }
     }
-  }, [setDockOpen]);
+    if (!didInitUrlRef.current && typeof window !== 'undefined' && window.location.search) {
+      didInitUrlRef.current = true;
+      const parsed = parseShareParams(window.location.search);
+      if (hasShareParams(parsed)) {
+        queueMicrotask(() => applyShareParams(parsed));
+      }
+    }
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, [setDockOpen, applyShareParams]);
+
+  const handleCopyShare = async () => {
+    playBrassClick(soundEnabled, 720);
+    const query = serializeShareParams(config);
+    const shareUrl = `${window.location.origin}${window.location.pathname}${query}`;
+    window.history.replaceState(null, '', query);
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedShare(true);
+    } catch {
+      // Fallback: URL bar is already updated cleanly via replaceState
+      setCopiedShare(true);
+    }
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => setCopiedShare(false), 1800);
+  };
 
   const activeProgress =
     config.activeExperiment === 'A'
@@ -122,7 +159,9 @@ export function LabHUD() {
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) {
         return;
       }
-      if (e.key === 'h' || e.key === 'H') {
+      if (e.key === 'Escape') {
+        setShowInfo(false);
+      } else if (e.key === 'h' || e.key === 'H') {
         toggleDock();
       } else if (e.key === 'r' || e.key === 'R') {
         resetCurrent();
@@ -216,6 +255,19 @@ export function LabHUD() {
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
+            onClick={handleCopyShare}
+            aria-label={copiedShare ? 'Share link copied' : 'Copy shareable laboratory link'}
+            className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap shrink-0 border border-[#d4ad64]/30 px-2 text-xs font-medium text-[#d6cdb8] transition-colors hover:border-[#d4ad64]/70 hover:text-[#f5e1b4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ebc882] sm:px-2.5"
+          >
+            {copiedShare ? (
+              <Check className="h-3.5 w-3.5 text-[#7af0a6]" aria-hidden="true" />
+            ) : (
+              <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            <span className="hidden sm:inline">{copiedShare ? 'Copied' : 'Share'}</span>
+          </button>
+          <button
+            type="button"
             onClick={toggleSound}
             aria-label={soundEnabled ? 'Mute interaction sounds' : 'Enable interaction sounds'}
             aria-pressed={soundEnabled}
@@ -236,6 +288,15 @@ export function LabHUD() {
           </button>
         </div>
       </header>
+
+      {/* Screen-reader live announcement for experiment completion and link copy */}
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {copiedShare
+          ? 'Shareable laboratory link copied to clipboard.'
+          : config.mode === 'experiments' && activeProgress.completed
+          ? `Experiment ${config.activeExperiment} completed. ${activeProgress.summary}`
+          : ''}
+      </div>
 
       {/* Bottom Collapsible Control Dock (Zero Center Occlusion) */}
       <div className="pointer-events-none flex w-full flex-col items-center px-2 pb-2 sm:px-4 sm:pb-3">
