@@ -14,8 +14,13 @@ import { createMaterialLibrary } from '../scene/materials';
 import { buildArtDecoGallery } from '../scene/gallery';
 import { buildOpticalInstruments } from '../scene/instruments';
 import { createRayRenderer } from '../scene/rayRenderer';
+import { buildWaveStation } from '../scene/departments/waveStation';
+import { buildPolarizationStation } from '../scene/departments/polarizationStation';
+import { buildPhotonicsStation } from '../scene/departments/photonicsStation';
+import { buildImagingStation } from '../scene/departments/imagingStation';
 import { useLabStore } from '../state/useLabStore';
 import { getCameraPreset } from '../cameras/presets';
+import { getDepartment } from '../labs/registry';
 import { OPTICAL_GLASS_PRESETS, type OpticalComponentId } from '../optics/types';
 import { WebGLFallback } from './WebGLFallback';
 
@@ -208,8 +213,20 @@ export function SpectralViewport() {
     const gallery = buildArtDecoGallery(mats, textures);
     const instruments = buildOpticalInstruments(mats);
     const rayRenderer = createRayRenderer();
+    const waveStation = buildWaveStation(mats);
+    const polStation = buildPolarizationStation(mats);
+    const photonicsStation = buildPhotonicsStation(mats);
+    const imagingStation = buildImagingStation(mats);
 
-    scene.add(gallery.group, instruments.group, rayRenderer.group);
+    scene.add(
+      gallery.group,
+      instruments.group,
+      rayRenderer.group,
+      waveStation.group,
+      polStation.group,
+      photonicsStation.group,
+      imagingStation.group
+    );
 
     // Selective Restrained Bloom Composer on real GPUs only
     let composer: EffectComposer | null = null;
@@ -237,6 +254,8 @@ export function SpectralViewport() {
     let desiredFov = initialPreset.fov;
     let transitioningCam = false;
     let lastCamNonce = useLabStore.getState().cameraRequestNonce;
+    let lastDeptNonce = useLabStore.getState().departmentRequestNonce;
+    let lastQuality = useLabStore.getState().qualityProfile;
 
     const cancelCamTransition = () => {
       transitioningCam = false;
@@ -246,29 +265,103 @@ export function SpectralViewport() {
     // Sync scene helper from Zustand store
     const syncSceneFromStore = () => {
       const state = useLabStore.getState();
-      const glass = OPTICAL_GLASS_PRESETS[state.config.glassId];
-      mats.prismGlass.ior = glass.A + glass.B / (0.58 * 0.58);
-      mats.prismGlass.color.set(glass.tintHex);
+      const dept = state.department;
 
-      // Update filament brightness & caustic strength dynamically
-      mats.filamentGlow.emissiveIntensity = 1.2 + state.config.sourceIntensity * 1.1;
-      const isExpBC =
-        state.config.mode === 'experiments' && state.config.activeExperiment !== 'A';
-      gallery.suspensionRig.visible = !isExpBC;
-      gallery.causticMat.uniforms.uIntensity.value =
-        isExpBC ? 0.06 : 0.34 * state.config.sourceIntensity;
-      gallery.causticMat.uniforms.uPrismAngle.value =
-        (state.config.prismYawDeg * Math.PI) / 180;
+      // Apply quality profile dynamically to pixelRatio
+      if (state.qualityProfile !== lastQuality) {
+        lastQuality = state.qualityProfile;
+        if (!isSoftwareGl) {
+          const cap = state.qualityProfile === 'high' ? 2 : state.qualityProfile === 'balanced' ? 1.5 : 1;
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, cap));
+          renderer.setSize(container.clientWidth || window.innerWidth, container.clientHeight || window.innerHeight);
+          if (composer) composer.setSize(container.clientWidth || 1440, container.clientHeight || 900);
+        }
+      }
 
-      const apPassed: [boolean, boolean] = [
-        state.simulation.apertures[0]?.passed ?? false,
-        state.simulation.apertures[1]?.passed ?? false,
-      ];
-      instruments.sync(state.config, state.selectedId, state.simulation.screenHits, apPassed);
-      rayRenderer.update(state.simulation.segments, state.showRays);
+      // Toggle department visibility cleanly
+      const isGeo = dept === 'geometric';
+      instruments.group.visible = isGeo;
+      rayRenderer.group.visible = isGeo;
+      waveStation.group.visible = dept === 'wave';
+      polStation.group.visible = dept === 'polarization';
+      photonicsStation.group.visible = dept === 'photonics';
+      imagingStation.group.visible = dept === 'imaging';
 
-      // Handle camera preset transition trigger
-      if (state.cameraRequestNonce !== lastCamNonce) {
+      if (isGeo) {
+        const glass = OPTICAL_GLASS_PRESETS[state.config.glassId];
+        mats.prismGlass.ior = glass.A + glass.B / (0.58 * 0.58);
+        mats.prismGlass.color.set(glass.tintHex);
+
+        // Update filament brightness & caustic strength dynamically
+        mats.filamentGlow.emissiveIntensity = 1.2 + state.config.sourceIntensity * 1.1;
+        const isExpBC =
+          state.config.mode === 'experiments' && state.config.activeExperiment !== 'A';
+        gallery.suspensionRig.visible = !isExpBC;
+        gallery.causticMat.uniforms.uIntensity.value =
+          isExpBC ? 0.06 : 0.34 * state.config.sourceIntensity;
+        gallery.causticMat.uniforms.uPrismAngle.value =
+          (state.config.prismYawDeg * Math.PI) / 180;
+
+        const apPassed: [boolean, boolean] = [
+          state.simulation.apertures[0]?.passed ?? false,
+          state.simulation.apertures[1]?.passed ?? false,
+        ];
+        instruments.sync(state.config, state.selectedId, state.simulation.screenHits, apPassed);
+        rayRenderer.update(state.simulation.segments, state.showRays);
+      } else {
+        gallery.suspensionRig.visible = false;
+        gallery.causticMat.uniforms.uIntensity.value = 0.04;
+        if (dept === 'wave') {
+          waveStation.sync(state.waveParams, state.waveResult, elapsed);
+        } else if (dept === 'polarization') {
+          polStation.sync(state.polParams, state.polResult, elapsed);
+        } else if (dept === 'photonics') {
+          photonicsStation.sync(
+            {
+              station: state.photonicsStation,
+              fiberParams: state.fiberParams,
+              fiberResult: state.fiberResult,
+              michelsonParams: state.michelsonParams,
+              michelsonResult: state.michelsonResult,
+              machParams: state.machParams,
+              machResult: state.machResult,
+              resonatorParams: state.resonatorParams,
+              resonatorResult: state.resonatorResult,
+            },
+            elapsed
+          );
+        } else if (dept === 'imaging') {
+          imagingStation.sync({
+            station: state.imagingStation,
+            telescopeParams: state.telescopeParams,
+            telescopeResult: state.telescopeResult,
+            microscopeParams: state.microscopeParams,
+            microscopeResult: state.microscopeResult,
+            spectrometerSource: state.spectrometerSource,
+            spectrometerChannels: state.spectrometerResult.channels,
+            spectrometerPeaks: state.spectrometerResult.peaks,
+          });
+        }
+      }
+
+      // Handle department camera transition trigger
+      if (state.departmentRequestNonce !== lastDeptNonce) {
+        lastDeptNonce = state.departmentRequestNonce;
+        const dDef = getDepartment(state.department);
+        desiredCamPos.set(...dDef.camera.position);
+        desiredTarget.set(...dDef.camera.target);
+        desiredFov = dDef.camera.fov;
+        if (isSoftwareGl || prefersReducedMotion) {
+          camera.position.copy(desiredCamPos);
+          controls.target.copy(desiredTarget);
+          camera.fov = desiredFov;
+          camera.updateProjectionMatrix();
+          controls.update();
+          transitioningCam = false;
+        } else {
+          transitioningCam = true;
+        }
+      } else if (state.cameraRequestNonce !== lastCamNonce) {
         lastCamNonce = state.cameraRequestNonce;
         const p = getCameraPreset(state.activeCamera);
         desiredCamPos.set(...p.position);
@@ -289,7 +382,7 @@ export function SpectralViewport() {
 
     const projectLabels = () => {
       const state = useLabStore.getState();
-      if (!state.showLabels) {
+      if (!state.showLabels || state.department !== 'geometric') {
         setLabels((prev) => (prev.length === 0 ? prev : []));
         return;
       }
@@ -388,11 +481,32 @@ export function SpectralViewport() {
 
       controls.update();
 
-      // Subtle atmospheric animation on real GPUs
+      // Subtle atmospheric & live optical department animation
       if (!prefersReducedMotion) {
         elapsed += dt;
         gallery.lightShaftMat.uniforms.uTime.value = elapsed;
         gallery.causticMat.uniforms.uTime.value = elapsed;
+        const stNow = useLabStore.getState();
+        if (stNow.department === 'wave') {
+          waveStation.sync(stNow.waveParams, stNow.waveResult, elapsed);
+        } else if (stNow.department === 'polarization') {
+          polStation.sync(stNow.polParams, stNow.polResult, elapsed);
+        } else if (stNow.department === 'photonics') {
+          photonicsStation.sync(
+            {
+              station: stNow.photonicsStation,
+              fiberParams: stNow.fiberParams,
+              fiberResult: stNow.fiberResult,
+              michelsonParams: stNow.michelsonParams,
+              michelsonResult: stNow.michelsonResult,
+              machParams: stNow.machParams,
+              machResult: stNow.machResult,
+              resonatorParams: stNow.resonatorParams,
+              resonatorResult: stNow.resonatorResult,
+            },
+            elapsed
+          );
+        }
         if (!isSoftwareGl) {
           const posAttr = gallery.dustPoints.geometry.getAttribute('position') as THREE.BufferAttribute;
           const base = gallery.dustBasePositions;
@@ -480,7 +594,10 @@ export function SpectralViewport() {
       pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(instruments.pickables, true);
+      const hits =
+        useLabStore.getState().department === 'geometric'
+          ? raycaster.intersectObjects(instruments.pickables, true)
+          : [];
       if (hits.length > 0) {
         const hitId = hits[0].object.userData.instrumentId as OpticalComponentId | undefined;
         if (hitId) {
@@ -530,6 +647,10 @@ export function SpectralViewport() {
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
       renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
       areaLights.forEach((l) => scene.remove(l));
+      waveStation.dispose();
+      polStation.dispose();
+      photonicsStation.dispose();
+      imagingStation.dispose();
       rayRenderer.dispose();
       instruments.dispose();
       gallery.dispose();
