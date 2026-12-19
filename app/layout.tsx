@@ -1,43 +1,72 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Manrope, JetBrains_Mono } from 'next/font/google';
+import { getSiteUrl } from '../src/utils/siteUrl';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['400', '600', '700'],
-  variable: '--font-display',
+  variable: '--font-cormorant',
   display: 'swap',
 });
 
 const manrope = Manrope({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-sans',
+  variable: '--font-manrope',
   display: 'swap',
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
-  variable: '--font-mono',
+  variable: '--font-jetbrains',
   display: 'swap',
 });
 
+const siteUrl = getSiteUrl();
+const title = 'Spectral Engine — The Art and Physics of Bending Light';
+const description =
+  'Interactive 3D Art Deco optical laboratory featuring real-time Snell’s law refraction, Cauchy glass dispersion, thin-lens focusing, and precision mirror routing.';
+
+export const viewport: Viewport = {
+  themeColor: '#09111d',
+  colorScheme: 'dark',
+  width: 'device-width',
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: 'Spectral Engine — The Art and Physics of Bending Light',
-  description:
-    'Interactive 3D Art Deco optical laboratory featuring real-time Snell’s law refraction, Cauchy glass dispersion, thin-lens focusing, and precision mirror routing.',
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  keywords: [
+    'optics simulation',
+    'Three.js',
+    'Snell law',
+    'Cauchy dispersion',
+    'prism physics',
+    'interactive 3D laboratory',
+    'thin lens equation',
+    'Art Deco scientific instrumentation',
+  ],
+  authors: [{ name: 'devtechedge', url: 'https://github.com/devtechedge' }],
+  creator: 'devtechedge',
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: 'Spectral Engine — The Art and Physics of Bending Light',
-    description:
-      'Interactive 3D Art Deco optical laboratory featuring real-time Snell’s law refraction, Cauchy glass dispersion, thin-lens focusing, and precision mirror routing.',
+    title,
+    description,
+    url: '/',
+    siteName: 'Spectral Engine',
+    locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Spectral Engine — The Art and Physics of Bending Light',
-    description:
-      'Interactive 3D Art Deco optical laboratory featuring real-time Snell’s law refraction, Cauchy glass dispersion, thin-lens focusing, and precision mirror routing.',
+    title,
+    description,
   },
 };
 
